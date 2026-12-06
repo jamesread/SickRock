@@ -112,7 +112,7 @@ onMounted(load)
       <FormField
         label="Track and log UI usage"
         component-has-label
-        description="Records the pages you open and the sidebar and header links and buttons you click, with the time and app version, to help find navigation loops, hot spots and things to improve. Nothing you type is recorded. The log is kept on the server and only you can download it."
+        description="Records the pages you open and the sidebar and header links and buttons you click, with the time and app version, to help find navigation loops, hot spots and things to improve. Nothing you type is recorded, except notes you save with the header's Record feedback button, which are kept with the page you were on. The log is kept on the server and only you can download it."
       >
         <RadioGroup
           :model-value="enabled"

@@ -12494,7 +12494,7 @@
           "kind": {
             "type": "string",
             "title": "kind",
-            "description": "\"route\", \"sidebar\" or \"header\""
+            "description": "\"route\", \"sidebar\", \"header\" or \"feedback\""
           },
           "fromPath": {
             "type": "string",
@@ -12529,6 +12529,11 @@
             "type": "string",
             "title": "app_version",
             "description": "the app version the client loaded"
+          },
+          "text": {
+            "type": "string",
+            "title": "text",
+            "description": "what the user wrote (feedback only)"
           }
         },
         "title": "UIUsageEvent",

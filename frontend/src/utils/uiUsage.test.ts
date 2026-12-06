@@ -4,6 +4,8 @@ import {
   appendCapped,
   controlLabel,
   describeClick,
+  withoutSent,
+  routeLabel,
   linkPath,
   newSessionId,
   parsePending,
@@ -78,8 +80,40 @@ describe('pending events', () => {
     expect(parsePending(JSON.stringify([event(1), { kind: 'scroll', timestampMs: 1 }, null]))).toEqual([event(1)])
   })
 
+  it('keep feedback notes', () => {
+    const note = { ...event(1), kind: 'feedback', toPath: '', label: '', text: 'Go back to the table after saving' }
+    expect(parsePending(JSON.stringify([note]))).toEqual([note])
+  })
+
   it('are stored per user', () => {
     expect(pendingStorageKey('alice')).not.toBe(pendingStorageKey('bob'))
+  })
+})
+
+describe('routeLabel', () => {
+  it('marks navigations made by back/forward', () => {
+    expect(routeLabel('home', false)).toBe('home')
+    expect(routeLabel('home', true)).toBe('home (back/forward)')
+  })
+})
+
+describe('withoutSent', () => {
+  const ev = (timestampMs: number, sessionId = 's1') => ({ kind: 'route' as const, fromPath: '/', toPath: '/x', label: 'x', timestampMs, sessionId, appVersion: '1' })
+
+  it('removes the sent events wherever they are, keeping the rest', () => {
+    const a = ev(1), b = ev(2), c = ev(3), other = ev(1, 's2')
+    // Another tab added `other` in front and `c` was recorded during the request.
+    expect(withoutSent([other, a, b, c], [a, b])).toEqual([other, c])
+  })
+
+  it('tells feedback notes apart by their text', () => {
+    const note = (text: string) => ({ ...ev(1), kind: 'feedback' as const, text })
+    expect(withoutSent([note('a'), note('b')], [note('a')])).toEqual([note('b')])
+  })
+
+  it('does not drop unsent events when another tab already removed the sent ones', () => {
+    const a = ev(1), c = ev(3)
+    expect(withoutSent([c], [a])).toEqual([c])
   })
 })
 

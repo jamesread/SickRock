@@ -12450,13 +12450,14 @@ func (x *UserBookmark) GetTitle() string {
 // appended to the user's own JSONL file on the server for offline analysis.
 type UIUsageEvent struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`                                   // "route", "sidebar" or "header"
+	Kind          string                 `protobuf:"bytes,1,opt,name=kind,proto3" json:"kind,omitempty"`                                   // "route", "sidebar", "header" or "feedback"
 	FromPath      string                 `protobuf:"bytes,2,opt,name=from_path,json=fromPath,proto3" json:"from_path,omitempty"`           // the route the user was on
 	ToPath        string                 `protobuf:"bytes,3,opt,name=to_path,json=toPath,proto3" json:"to_path,omitempty"`                 // the route navigated to, or the clicked link's path
 	Label         string                 `protobuf:"bytes,4,opt,name=label,proto3" json:"label,omitempty"`                                 // the clicked link or button's label
 	TimestampMs   int64                  `protobuf:"varint,5,opt,name=timestamp_ms,json=timestampMs,proto3" json:"timestamp_ms,omitempty"` // when it happened (client clock, Unix milliseconds)
 	SessionId     string                 `protobuf:"bytes,6,opt,name=session_id,json=sessionId,proto3" json:"session_id,omitempty"`        // random per page load, to follow one tab's path
 	AppVersion    string                 `protobuf:"bytes,7,opt,name=app_version,json=appVersion,proto3" json:"app_version,omitempty"`     // the app version the client loaded
+	Text          string                 `protobuf:"bytes,8,opt,name=text,proto3" json:"text,omitempty"`                                   // what the user wrote (feedback only)
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -12536,6 +12537,13 @@ func (x *UIUsageEvent) GetSessionId() string {
 func (x *UIUsageEvent) GetAppVersion() string {
 	if x != nil {
 		return x.AppVersion
+	}
+	return ""
+}
+
+func (x *UIUsageEvent) GetText() string {
+	if x != nil {
+		return x.Text
 	}
 	return ""
 }
@@ -17554,7 +17562,7 @@ const file_sickrock_proto_rawDesc = "" +
 	"\auser_id\x18\x02 \x01(\x05R\x06userId\x12,\n" +
 	"\x12navigation_item_id\x18\x03 \x01(\x05R\x10navigationItemId\x12A\n" +
 	"\x0fnavigation_item\x18\x04 \x01(\v2\x18.sickrock.NavigationItemR\x0enavigationItem\x12\x14\n" +
-	"\x05title\x18\x05 \x01(\tR\x05title\"\xd1\x01\n" +
+	"\x05title\x18\x05 \x01(\tR\x05title\"\xe5\x01\n" +
 	"\fUIUsageEvent\x12\x12\n" +
 	"\x04kind\x18\x01 \x01(\tR\x04kind\x12\x1b\n" +
 	"\tfrom_path\x18\x02 \x01(\tR\bfromPath\x12\x17\n" +
@@ -17564,7 +17572,8 @@ const file_sickrock_proto_rawDesc = "" +
 	"\n" +
 	"session_id\x18\x06 \x01(\tR\tsessionId\x12\x1f\n" +
 	"\vapp_version\x18\a \x01(\tR\n" +
-	"appVersion\"F\n" +
+	"appVersion\x12\x12\n" +
+	"\x04text\x18\b \x01(\tR\x04text\"F\n" +
 	"\x14RecordUIUsageRequest\x12.\n" +
 	"\x06events\x18\x01 \x03(\v2\x16.sickrock.UIUsageEventR\x06events\"^\n" +
 	"\x15RecordUIUsageResponse\x12\x1a\n" +

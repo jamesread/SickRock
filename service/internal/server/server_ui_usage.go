@@ -90,6 +90,7 @@ func (s *SickRockServer) RecordUIUsage(ctx context.Context, req *connect.Request
 			TimestampMs: e.GetTimestampMs(),
 			SessionID:   e.GetSessionId(),
 			AppVersion:  e.GetAppVersion(),
+			Text:        e.GetText(),
 		})
 	}
 	n, err := s.uiUsage.Record(userID, events, buildinfo.Version, time.Now())

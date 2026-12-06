@@ -1,8 +1,9 @@
-// Opt-in UI usage tracking ("Track and log UI usage"): which routes a user visits and which sidebar
-// and header controls they click, buffered on the client and sent to the server, which keeps the
-// newest lines in the user's own JSONL file for offline analysis of navigation loops and hot spots.
+// Opt-in UI usage tracking ("Track and log UI usage"): which routes a user visits, which sidebar
+// and header controls they click, and feedback notes they write (header → Feedback), buffered on
+// the client and sent to the server, which keeps the newest lines in the user's own JSONL file for
+// offline analysis of navigation loops, hot spots and things to improve.
 
-export type UiUsageKind = 'route' | 'sidebar' | 'header'
+export type UiUsageKind = 'route' | 'sidebar' | 'header' | 'feedback'
 
 export type UiUsageEvent = {
   kind: UiUsageKind
@@ -12,6 +13,8 @@ export type UiUsageEvent = {
   timestampMs: number
   sessionId: string
   appVersion: string
+  /** What the user wrote (feedback only). */
+  text?: string
 }
 
 /** picocrank's Sidebar renders <aside id="picocrank-sidebar">; its Header renders <header>. */
@@ -80,6 +83,25 @@ export function appendCapped(pending: UiUsageEvent[], events: UiUsageEvent[], ma
   return all.length > max ? all.slice(all.length - max) : all
 }
 
+/** A route event's label: the route name, marked when the browser's back/forward led there. */
+export function routeLabel(routeName: string, viaHistory: boolean): string {
+  return viaHistory ? `${routeName} (back/forward)` : routeName
+}
+
+/** Identifies an event, so a sent event can be found again in the pending list. */
+export function eventKey(e: UiUsageEvent): string {
+  return JSON.stringify([e.sessionId, e.timestampMs, e.kind, e.fromPath, e.toPath, e.label, e.text ?? ''])
+}
+
+/**
+ * Pending events less the ones just sent. Matching by identity rather than by count keeps the
+ * list right when another tab sent or added events while the request was in flight.
+ */
+export function withoutSent(pending: UiUsageEvent[], sent: UiUsageEvent[]): UiUsageEvent[] {
+  const keys = new Set(sent.map(eventKey))
+  return pending.filter(e => !keys.has(eventKey(e)))
+}
+
 /** Reads stored pending events, ignoring anything malformed. */
 export function parsePending(raw: string | null): UiUsageEvent[] {
   if (!raw) return []
@@ -88,7 +110,7 @@ export function parsePending(raw: string | null): UiUsageEvent[] {
     if (!Array.isArray(parsed)) return []
     return parsed.filter((e): e is UiUsageEvent =>
       !!e && typeof e === 'object'
-      && ['route', 'sidebar', 'header'].includes((e as UiUsageEvent).kind)
+      && ['route', 'sidebar', 'header', 'feedback'].includes((e as UiUsageEvent).kind)
       && typeof (e as UiUsageEvent).timestampMs === 'number')
   } catch {
     return []

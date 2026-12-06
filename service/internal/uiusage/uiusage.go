@@ -1,6 +1,7 @@
 // Package uiusage keeps each user's opt-in UI usage log: navigation through routes, the sidebar and
-// the header, one JSON object per line (JSONL) in a file per user, for offline analysis of
-// navigation loops and hot spots. Only the newest MaxLines lines are kept.
+// the header, and feedback notes the user writes, one JSON object per line (JSONL) in a file per
+// user, for offline analysis of navigation loops, hot spots and things to improve. Only the newest
+// MaxLines lines are kept.
 package uiusage
 
 import (
@@ -23,14 +24,18 @@ const MaxLines = 1000
 // MaxEventsPerRecord is how many events one Record call accepts; the rest are dropped.
 const MaxEventsPerRecord = 200
 
-// maxFieldLength truncates free-text fields (paths and labels).
+// maxFieldLength truncates paths and labels.
 const maxFieldLength = 512
+
+// MaxTextLength truncates feedback text.
+const MaxTextLength = 4000
 
 // Kinds of event.
 const (
-	KindRoute   = "route"
-	KindSidebar = "sidebar"
-	KindHeader  = "header"
+	KindRoute    = "route"
+	KindSidebar  = "sidebar"
+	KindHeader   = "header"
+	KindFeedback = "feedback"
 )
 
 // Event is one tracked navigation, as received from the client.
@@ -42,6 +47,8 @@ type Event struct {
 	TimestampMs int64
 	SessionID   string
 	AppVersion  string
+	// Text is what the user wrote, for feedback.
+	Text string
 }
 
 // line is how an event is written: keys are short and empty ones are left out.
@@ -53,6 +60,7 @@ type line struct {
 	From    string `json:"from,omitempty"`
 	To      string `json:"to,omitempty"`
 	Label   string `json:"label,omitempty"`
+	Text    string `json:"text,omitempty"`
 }
 
 // Store keeps the logs as <dir>/user-<id>.jsonl.
@@ -84,6 +92,11 @@ func (s *Store) lock(userID int) func() {
 // Record appends events to a user's log, keeping the newest MaxLines lines. Events of an unknown
 // kind are skipped. version stands in for an event without its own app version. It returns how
 // many events were written.
+//
+// Recording is idempotent: an event whose line the log already holds is skipped. The client keeps
+// events until the server confirms them, so it sends a batch again when the reply was lost (the
+// page was reloaded or closed mid-request) or when another tab sent the same queue. A line carries
+// its session and millisecond timestamp, so two distinct events never encode the same.
 func (s *Store) Record(userID int, events []Event, version string, now time.Time) (int, error) {
 	newLines := make([][]byte, 0, min(len(events), MaxEventsPerRecord))
 	for _, e := range events[:min(len(events), MaxEventsPerRecord)] {
@@ -100,6 +113,10 @@ func (s *Store) Record(userID int, events []Event, version string, now time.Time
 	if err != nil {
 		return 0, err
 	}
+	newLines = withoutRecorded(existing, newLines)
+	if len(newLines) == 0 {
+		return 0, nil
+	}
 	all := append(existing, newLines...)
 	if len(all) > MaxLines {
 		all = all[len(all)-MaxLines:]
@@ -108,6 +125,23 @@ func (s *Store) Record(userID int, events []Event, version string, now time.Time
 		return 0, err
 	}
 	return len(newLines), nil
+}
+
+// withoutRecorded drops the lines that existing already holds, and repeats within lines.
+func withoutRecorded(existing, lines [][]byte) [][]byte {
+	seen := make(map[string]struct{}, len(existing)+len(lines))
+	for _, l := range existing {
+		seen[string(l)] = struct{}{}
+	}
+	out := lines[:0]
+	for _, l := range lines {
+		if _, dup := seen[string(l)]; dup {
+			continue
+		}
+		seen[string(l)] = struct{}{}
+		out = append(out, l)
+	}
+	return out
 }
 
 // LineCount is how many lines a user's log holds.
@@ -140,6 +174,10 @@ func (s *Store) Clear(userID int) error {
 func encode(e Event, version string, now time.Time) ([]byte, bool) {
 	switch e.Kind {
 	case KindRoute, KindSidebar, KindHeader:
+	case KindFeedback:
+		if strings.TrimSpace(e.Text) == "" {
+			return nil, false
+		}
 	default:
 		return nil, false
 	}
@@ -155,6 +193,7 @@ func encode(e Event, version string, now time.Time) ([]byte, bool) {
 		From:    truncate(e.FromPath),
 		To:      truncate(e.ToPath),
 		Label:   truncate(e.Label),
+		Text:    truncateTo(strings.TrimSpace(e.Text), MaxTextLength),
 	})
 	return b, err == nil
 }
@@ -202,11 +241,15 @@ func (s *Store) writeLines(userID int, lines [][]byte) error {
 }
 
 func truncate(s string) string {
-	s = strings.TrimSpace(s)
-	if len(s) <= maxFieldLength {
+	return truncateTo(strings.TrimSpace(s), maxFieldLength)
+}
+
+// truncateTo cuts s to at most max bytes, never splitting a character.
+func truncateTo(s string, max int) string {
+	if len(s) <= max {
 		return s
 	}
-	cut := maxFieldLength
+	cut := max
 	for cut > 0 && !utf8Start(s[cut]) {
 		cut--
 	}
