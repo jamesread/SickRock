@@ -1262,6 +1262,9 @@ message GetUIUsageSettingsResponse {
   bool tracking_enabled = 1;
   int32 line_count = 2;
   int32 max_lines = 3;
+  // Whether the user lets administrators include their log in the activity log bundle (a second
+  // opt-in, off by default; only matters while tracking is on).
+  bool bundle_sharing_enabled = 4;
 }
 
 message SetUIUsageTrackingRequest {
@@ -1270,6 +1273,14 @@ message SetUIUsageTrackingRequest {
 
 message SetUIUsageTrackingResponse {
   bool tracking_enabled = 1;
+}
+
+message SetUIUsageBundleSharingRequest {
+  bool enabled = 1;
+}
+
+message SetUIUsageBundleSharingResponse {
+  bool bundle_sharing_enabled = 1;
 }
 
 message ClearUIUsageLogRequest {}
@@ -1808,6 +1819,7 @@ service SickRock {
   rpc UpdateAPIKey(UpdateAPIKeyRequest) returns (UpdateAPIKeyResponse);
   rpc GetUIUsageSettings(GetUIUsageSettingsRequest) returns (GetUIUsageSettingsResponse);
   rpc SetUIUsageTracking(SetUIUsageTrackingRequest) returns (SetUIUsageTrackingResponse);
+  rpc SetUIUsageBundleSharing(SetUIUsageBundleSharingRequest) returns (SetUIUsageBundleSharingResponse);
   rpc RecordUIUsage(RecordUIUsageRequest) returns (RecordUIUsageResponse);
   rpc ClearUIUsageLog(ClearUIUsageLogRequest) returns (ClearUIUsageLogResponse);
   rpc DeleteAPIKey(DeleteAPIKeyRequest) returns (DeleteAPIKeyResponse);

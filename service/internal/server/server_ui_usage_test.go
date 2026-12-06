@@ -107,3 +107,26 @@ func TestUIUsageWithoutStore(t *testing.T) {
 	_, err = srv.SetUIUsageTracking(userContext(1, "alice"), connect.NewRequest(&sickrockpb.SetUIUsageTrackingRequest{Enabled: false}))
 	require.NoError(t, err, "turning it off always works")
 }
+
+func TestUIUsageBundleSharingIsASeparateOptIn(t *testing.T) {
+	srv := newUIUsageTestServer(t)
+	alice := userContext(1, "alice")
+	settings := func() *sickrockpb.GetUIUsageSettingsResponse {
+		res, err := srv.GetUIUsageSettings(alice, connect.NewRequest(&sickrockpb.GetUIUsageSettingsRequest{}))
+		require.NoError(t, err)
+		return res.Msg
+	}
+
+	_, err := srv.SetUIUsageTracking(alice, connect.NewRequest(&sickrockpb.SetUIUsageTrackingRequest{Enabled: true}))
+	require.NoError(t, err)
+	assert.False(t, settings().GetBundleSharingEnabled(), "tracking does not imply sharing")
+
+	res, err := srv.SetUIUsageBundleSharing(alice, connect.NewRequest(&sickrockpb.SetUIUsageBundleSharingRequest{Enabled: true}))
+	require.NoError(t, err)
+	assert.True(t, res.Msg.GetBundleSharingEnabled())
+	assert.True(t, settings().GetBundleSharingEnabled())
+
+	_, err = srv.SetUIUsageBundleSharing(alice, connect.NewRequest(&sickrockpb.SetUIUsageBundleSharingRequest{Enabled: false}))
+	require.NoError(t, err)
+	assert.False(t, settings().GetBundleSharingEnabled())
+}

@@ -297,6 +297,9 @@ const (
 	// SickRockSetUIUsageTrackingProcedure is the fully-qualified name of the SickRock's
 	// SetUIUsageTracking RPC.
 	SickRockSetUIUsageTrackingProcedure = "/sickrock.SickRock/SetUIUsageTracking"
+	// SickRockSetUIUsageBundleSharingProcedure is the fully-qualified name of the SickRock's
+	// SetUIUsageBundleSharing RPC.
+	SickRockSetUIUsageBundleSharingProcedure = "/sickrock.SickRock/SetUIUsageBundleSharing"
 	// SickRockRecordUIUsageProcedure is the fully-qualified name of the SickRock's RecordUIUsage RPC.
 	SickRockRecordUIUsageProcedure = "/sickrock.SickRock/RecordUIUsage"
 	// SickRockClearUIUsageLogProcedure is the fully-qualified name of the SickRock's ClearUIUsageLog
@@ -488,6 +491,7 @@ type SickRockClient interface {
 	UpdateAPIKey(context.Context, *connect.Request[proto.UpdateAPIKeyRequest]) (*connect.Response[proto.UpdateAPIKeyResponse], error)
 	GetUIUsageSettings(context.Context, *connect.Request[proto.GetUIUsageSettingsRequest]) (*connect.Response[proto.GetUIUsageSettingsResponse], error)
 	SetUIUsageTracking(context.Context, *connect.Request[proto.SetUIUsageTrackingRequest]) (*connect.Response[proto.SetUIUsageTrackingResponse], error)
+	SetUIUsageBundleSharing(context.Context, *connect.Request[proto.SetUIUsageBundleSharingRequest]) (*connect.Response[proto.SetUIUsageBundleSharingResponse], error)
 	RecordUIUsage(context.Context, *connect.Request[proto.RecordUIUsageRequest]) (*connect.Response[proto.RecordUIUsageResponse], error)
 	ClearUIUsageLog(context.Context, *connect.Request[proto.ClearUIUsageLogRequest]) (*connect.Response[proto.ClearUIUsageLogResponse], error)
 	DeleteAPIKey(context.Context, *connect.Request[proto.DeleteAPIKeyRequest]) (*connect.Response[proto.DeleteAPIKeyResponse], error)
@@ -1129,6 +1133,12 @@ func NewSickRockClient(httpClient connect.HTTPClient, baseURL string, opts ...co
 			connect.WithSchema(sickRockMethods.ByName("SetUIUsageTracking")),
 			connect.WithClientOptions(opts...),
 		),
+		setUIUsageBundleSharing: connect.NewClient[proto.SetUIUsageBundleSharingRequest, proto.SetUIUsageBundleSharingResponse](
+			httpClient,
+			baseURL+SickRockSetUIUsageBundleSharingProcedure,
+			connect.WithSchema(sickRockMethods.ByName("SetUIUsageBundleSharing")),
+			connect.WithClientOptions(opts...),
+		),
 		recordUIUsage: connect.NewClient[proto.RecordUIUsageRequest, proto.RecordUIUsageResponse](
 			httpClient,
 			baseURL+SickRockRecordUIUsageProcedure,
@@ -1378,6 +1388,7 @@ type sickRockClient struct {
 	updateAPIKey                       *connect.Client[proto.UpdateAPIKeyRequest, proto.UpdateAPIKeyResponse]
 	getUIUsageSettings                 *connect.Client[proto.GetUIUsageSettingsRequest, proto.GetUIUsageSettingsResponse]
 	setUIUsageTracking                 *connect.Client[proto.SetUIUsageTrackingRequest, proto.SetUIUsageTrackingResponse]
+	setUIUsageBundleSharing            *connect.Client[proto.SetUIUsageBundleSharingRequest, proto.SetUIUsageBundleSharingResponse]
 	recordUIUsage                      *connect.Client[proto.RecordUIUsageRequest, proto.RecordUIUsageResponse]
 	clearUIUsageLog                    *connect.Client[proto.ClearUIUsageLogRequest, proto.ClearUIUsageLogResponse]
 	deleteAPIKey                       *connect.Client[proto.DeleteAPIKeyRequest, proto.DeleteAPIKeyResponse]
@@ -1904,6 +1915,11 @@ func (c *sickRockClient) SetUIUsageTracking(ctx context.Context, req *connect.Re
 	return c.setUIUsageTracking.CallUnary(ctx, req)
 }
 
+// SetUIUsageBundleSharing calls sickrock.SickRock.SetUIUsageBundleSharing.
+func (c *sickRockClient) SetUIUsageBundleSharing(ctx context.Context, req *connect.Request[proto.SetUIUsageBundleSharingRequest]) (*connect.Response[proto.SetUIUsageBundleSharingResponse], error) {
+	return c.setUIUsageBundleSharing.CallUnary(ctx, req)
+}
+
 // RecordUIUsage calls sickrock.SickRock.RecordUIUsage.
 func (c *sickRockClient) RecordUIUsage(ctx context.Context, req *connect.Request[proto.RecordUIUsageRequest]) (*connect.Response[proto.RecordUIUsageResponse], error) {
 	return c.recordUIUsage.CallUnary(ctx, req)
@@ -2146,6 +2162,7 @@ type SickRockHandler interface {
 	UpdateAPIKey(context.Context, *connect.Request[proto.UpdateAPIKeyRequest]) (*connect.Response[proto.UpdateAPIKeyResponse], error)
 	GetUIUsageSettings(context.Context, *connect.Request[proto.GetUIUsageSettingsRequest]) (*connect.Response[proto.GetUIUsageSettingsResponse], error)
 	SetUIUsageTracking(context.Context, *connect.Request[proto.SetUIUsageTrackingRequest]) (*connect.Response[proto.SetUIUsageTrackingResponse], error)
+	SetUIUsageBundleSharing(context.Context, *connect.Request[proto.SetUIUsageBundleSharingRequest]) (*connect.Response[proto.SetUIUsageBundleSharingResponse], error)
 	RecordUIUsage(context.Context, *connect.Request[proto.RecordUIUsageRequest]) (*connect.Response[proto.RecordUIUsageResponse], error)
 	ClearUIUsageLog(context.Context, *connect.Request[proto.ClearUIUsageLogRequest]) (*connect.Response[proto.ClearUIUsageLogResponse], error)
 	DeleteAPIKey(context.Context, *connect.Request[proto.DeleteAPIKeyRequest]) (*connect.Response[proto.DeleteAPIKeyResponse], error)
@@ -2783,6 +2800,12 @@ func NewSickRockHandler(svc SickRockHandler, opts ...connect.HandlerOption) (str
 		connect.WithSchema(sickRockMethods.ByName("SetUIUsageTracking")),
 		connect.WithHandlerOptions(opts...),
 	)
+	sickRockSetUIUsageBundleSharingHandler := connect.NewUnaryHandler(
+		SickRockSetUIUsageBundleSharingProcedure,
+		svc.SetUIUsageBundleSharing,
+		connect.WithSchema(sickRockMethods.ByName("SetUIUsageBundleSharing")),
+		connect.WithHandlerOptions(opts...),
+	)
 	sickRockRecordUIUsageHandler := connect.NewUnaryHandler(
 		SickRockRecordUIUsageProcedure,
 		svc.RecordUIUsage,
@@ -3129,6 +3152,8 @@ func NewSickRockHandler(svc SickRockHandler, opts ...connect.HandlerOption) (str
 			sickRockGetUIUsageSettingsHandler.ServeHTTP(w, r)
 		case SickRockSetUIUsageTrackingProcedure:
 			sickRockSetUIUsageTrackingHandler.ServeHTTP(w, r)
+		case SickRockSetUIUsageBundleSharingProcedure:
+			sickRockSetUIUsageBundleSharingHandler.ServeHTTP(w, r)
 		case SickRockRecordUIUsageProcedure:
 			sickRockRecordUIUsageHandler.ServeHTTP(w, r)
 		case SickRockClearUIUsageLogProcedure:
@@ -3584,6 +3609,10 @@ func (UnimplementedSickRockHandler) GetUIUsageSettings(context.Context, *connect
 
 func (UnimplementedSickRockHandler) SetUIUsageTracking(context.Context, *connect.Request[proto.SetUIUsageTrackingRequest]) (*connect.Response[proto.SetUIUsageTrackingResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("sickrock.SickRock.SetUIUsageTracking is not implemented"))
+}
+
+func (UnimplementedSickRockHandler) SetUIUsageBundleSharing(context.Context, *connect.Request[proto.SetUIUsageBundleSharingRequest]) (*connect.Response[proto.SetUIUsageBundleSharingResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("sickrock.SickRock.SetUIUsageBundleSharing is not implemented"))
 }
 
 func (UnimplementedSickRockHandler) RecordUIUsage(context.Context, *connect.Request[proto.RecordUIUsageRequest]) (*connect.Response[proto.RecordUIUsageResponse], error) {

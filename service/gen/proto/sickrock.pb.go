@@ -12686,8 +12686,11 @@ type GetUIUsageSettingsResponse struct {
 	TrackingEnabled bool                   `protobuf:"varint,1,opt,name=tracking_enabled,json=trackingEnabled,proto3" json:"tracking_enabled,omitempty"`
 	LineCount       int32                  `protobuf:"varint,2,opt,name=line_count,json=lineCount,proto3" json:"line_count,omitempty"`
 	MaxLines        int32                  `protobuf:"varint,3,opt,name=max_lines,json=maxLines,proto3" json:"max_lines,omitempty"`
-	unknownFields   protoimpl.UnknownFields
-	sizeCache       protoimpl.SizeCache
+	// Whether the user lets administrators include their log in the activity log bundle (a second
+	// opt-in, off by default; only matters while tracking is on).
+	BundleSharingEnabled bool `protobuf:"varint,4,opt,name=bundle_sharing_enabled,json=bundleSharingEnabled,proto3" json:"bundle_sharing_enabled,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
 }
 
 func (x *GetUIUsageSettingsResponse) Reset() {
@@ -12739,6 +12742,13 @@ func (x *GetUIUsageSettingsResponse) GetMaxLines() int32 {
 		return x.MaxLines
 	}
 	return 0
+}
+
+func (x *GetUIUsageSettingsResponse) GetBundleSharingEnabled() bool {
+	if x != nil {
+		return x.BundleSharingEnabled
+	}
+	return false
 }
 
 type SetUIUsageTrackingRequest struct {
@@ -12829,6 +12839,94 @@ func (x *SetUIUsageTrackingResponse) GetTrackingEnabled() bool {
 	return false
 }
 
+type SetUIUsageBundleSharingRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Enabled       bool                   `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *SetUIUsageBundleSharingRequest) Reset() {
+	*x = SetUIUsageBundleSharingRequest{}
+	mi := &file_sickrock_proto_msgTypes[231]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetUIUsageBundleSharingRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetUIUsageBundleSharingRequest) ProtoMessage() {}
+
+func (x *SetUIUsageBundleSharingRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_sickrock_proto_msgTypes[231]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetUIUsageBundleSharingRequest.ProtoReflect.Descriptor instead.
+func (*SetUIUsageBundleSharingRequest) Descriptor() ([]byte, []int) {
+	return file_sickrock_proto_rawDescGZIP(), []int{231}
+}
+
+func (x *SetUIUsageBundleSharingRequest) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+type SetUIUsageBundleSharingResponse struct {
+	state                protoimpl.MessageState `protogen:"open.v1"`
+	BundleSharingEnabled bool                   `protobuf:"varint,1,opt,name=bundle_sharing_enabled,json=bundleSharingEnabled,proto3" json:"bundle_sharing_enabled,omitempty"`
+	unknownFields        protoimpl.UnknownFields
+	sizeCache            protoimpl.SizeCache
+}
+
+func (x *SetUIUsageBundleSharingResponse) Reset() {
+	*x = SetUIUsageBundleSharingResponse{}
+	mi := &file_sickrock_proto_msgTypes[232]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SetUIUsageBundleSharingResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SetUIUsageBundleSharingResponse) ProtoMessage() {}
+
+func (x *SetUIUsageBundleSharingResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_sickrock_proto_msgTypes[232]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SetUIUsageBundleSharingResponse.ProtoReflect.Descriptor instead.
+func (*SetUIUsageBundleSharingResponse) Descriptor() ([]byte, []int) {
+	return file_sickrock_proto_rawDescGZIP(), []int{232}
+}
+
+func (x *SetUIUsageBundleSharingResponse) GetBundleSharingEnabled() bool {
+	if x != nil {
+		return x.BundleSharingEnabled
+	}
+	return false
+}
+
 type ClearUIUsageLogRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	unknownFields protoimpl.UnknownFields
@@ -12837,7 +12935,7 @@ type ClearUIUsageLogRequest struct {
 
 func (x *ClearUIUsageLogRequest) Reset() {
 	*x = ClearUIUsageLogRequest{}
-	mi := &file_sickrock_proto_msgTypes[231]
+	mi := &file_sickrock_proto_msgTypes[233]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12849,7 +12947,7 @@ func (x *ClearUIUsageLogRequest) String() string {
 func (*ClearUIUsageLogRequest) ProtoMessage() {}
 
 func (x *ClearUIUsageLogRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[231]
+	mi := &file_sickrock_proto_msgTypes[233]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12862,7 +12960,7 @@ func (x *ClearUIUsageLogRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearUIUsageLogRequest.ProtoReflect.Descriptor instead.
 func (*ClearUIUsageLogRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{231}
+	return file_sickrock_proto_rawDescGZIP(), []int{233}
 }
 
 type ClearUIUsageLogResponse struct {
@@ -12873,7 +12971,7 @@ type ClearUIUsageLogResponse struct {
 
 func (x *ClearUIUsageLogResponse) Reset() {
 	*x = ClearUIUsageLogResponse{}
-	mi := &file_sickrock_proto_msgTypes[232]
+	mi := &file_sickrock_proto_msgTypes[234]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12885,7 +12983,7 @@ func (x *ClearUIUsageLogResponse) String() string {
 func (*ClearUIUsageLogResponse) ProtoMessage() {}
 
 func (x *ClearUIUsageLogResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[232]
+	mi := &file_sickrock_proto_msgTypes[234]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12898,7 +12996,7 @@ func (x *ClearUIUsageLogResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearUIUsageLogResponse.ProtoReflect.Descriptor instead.
 func (*ClearUIUsageLogResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{232}
+	return file_sickrock_proto_rawDescGZIP(), []int{234}
 }
 
 // Home page layout: each user's own order and visibility of home sections and the bookmarks shown
@@ -12911,7 +13009,7 @@ type GetHomeLayoutRequest struct {
 
 func (x *GetHomeLayoutRequest) Reset() {
 	*x = GetHomeLayoutRequest{}
-	mi := &file_sickrock_proto_msgTypes[233]
+	mi := &file_sickrock_proto_msgTypes[235]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12923,7 +13021,7 @@ func (x *GetHomeLayoutRequest) String() string {
 func (*GetHomeLayoutRequest) ProtoMessage() {}
 
 func (x *GetHomeLayoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[233]
+	mi := &file_sickrock_proto_msgTypes[235]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12936,7 +13034,7 @@ func (x *GetHomeLayoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHomeLayoutRequest.ProtoReflect.Descriptor instead.
 func (*GetHomeLayoutRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{233}
+	return file_sickrock_proto_rawDescGZIP(), []int{235}
 }
 
 type GetHomeLayoutResponse struct {
@@ -12948,7 +13046,7 @@ type GetHomeLayoutResponse struct {
 
 func (x *GetHomeLayoutResponse) Reset() {
 	*x = GetHomeLayoutResponse{}
-	mi := &file_sickrock_proto_msgTypes[234]
+	mi := &file_sickrock_proto_msgTypes[236]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -12960,7 +13058,7 @@ func (x *GetHomeLayoutResponse) String() string {
 func (*GetHomeLayoutResponse) ProtoMessage() {}
 
 func (x *GetHomeLayoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[234]
+	mi := &file_sickrock_proto_msgTypes[236]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -12973,7 +13071,7 @@ func (x *GetHomeLayoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetHomeLayoutResponse.ProtoReflect.Descriptor instead.
 func (*GetHomeLayoutResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{234}
+	return file_sickrock_proto_rawDescGZIP(), []int{236}
 }
 
 func (x *GetHomeLayoutResponse) GetLayoutJson() string {
@@ -12992,7 +13090,7 @@ type SetHomeLayoutRequest struct {
 
 func (x *SetHomeLayoutRequest) Reset() {
 	*x = SetHomeLayoutRequest{}
-	mi := &file_sickrock_proto_msgTypes[235]
+	mi := &file_sickrock_proto_msgTypes[237]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13004,7 +13102,7 @@ func (x *SetHomeLayoutRequest) String() string {
 func (*SetHomeLayoutRequest) ProtoMessage() {}
 
 func (x *SetHomeLayoutRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[235]
+	mi := &file_sickrock_proto_msgTypes[237]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13017,7 +13115,7 @@ func (x *SetHomeLayoutRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetHomeLayoutRequest.ProtoReflect.Descriptor instead.
 func (*SetHomeLayoutRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{235}
+	return file_sickrock_proto_rawDescGZIP(), []int{237}
 }
 
 func (x *SetHomeLayoutRequest) GetLayoutJson() string {
@@ -13035,7 +13133,7 @@ type SetHomeLayoutResponse struct {
 
 func (x *SetHomeLayoutResponse) Reset() {
 	*x = SetHomeLayoutResponse{}
-	mi := &file_sickrock_proto_msgTypes[236]
+	mi := &file_sickrock_proto_msgTypes[238]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13047,7 +13145,7 @@ func (x *SetHomeLayoutResponse) String() string {
 func (*SetHomeLayoutResponse) ProtoMessage() {}
 
 func (x *SetHomeLayoutResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[236]
+	mi := &file_sickrock_proto_msgTypes[238]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13060,7 +13158,7 @@ func (x *SetHomeLayoutResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetHomeLayoutResponse.ProtoReflect.Descriptor instead.
 func (*SetHomeLayoutResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{236}
+	return file_sickrock_proto_rawDescGZIP(), []int{238}
 }
 
 // The caller's own display name, shown in the header instead of their username.
@@ -13073,7 +13171,7 @@ type SetDisplayNameRequest struct {
 
 func (x *SetDisplayNameRequest) Reset() {
 	*x = SetDisplayNameRequest{}
-	mi := &file_sickrock_proto_msgTypes[237]
+	mi := &file_sickrock_proto_msgTypes[239]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13085,7 +13183,7 @@ func (x *SetDisplayNameRequest) String() string {
 func (*SetDisplayNameRequest) ProtoMessage() {}
 
 func (x *SetDisplayNameRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[237]
+	mi := &file_sickrock_proto_msgTypes[239]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13098,7 +13196,7 @@ func (x *SetDisplayNameRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDisplayNameRequest.ProtoReflect.Descriptor instead.
 func (*SetDisplayNameRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{237}
+	return file_sickrock_proto_rawDescGZIP(), []int{239}
 }
 
 func (x *SetDisplayNameRequest) GetDisplayName() string {
@@ -13117,7 +13215,7 @@ type SetDisplayNameResponse struct {
 
 func (x *SetDisplayNameResponse) Reset() {
 	*x = SetDisplayNameResponse{}
-	mi := &file_sickrock_proto_msgTypes[238]
+	mi := &file_sickrock_proto_msgTypes[240]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13129,7 +13227,7 @@ func (x *SetDisplayNameResponse) String() string {
 func (*SetDisplayNameResponse) ProtoMessage() {}
 
 func (x *SetDisplayNameResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[238]
+	mi := &file_sickrock_proto_msgTypes[240]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13142,7 +13240,7 @@ func (x *SetDisplayNameResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetDisplayNameResponse.ProtoReflect.Descriptor instead.
 func (*SetDisplayNameResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{238}
+	return file_sickrock_proto_rawDescGZIP(), []int{240}
 }
 
 func (x *SetDisplayNameResponse) GetDisplayName() string {
@@ -13165,7 +13263,7 @@ type CreateAPIKeyRequest struct {
 
 func (x *CreateAPIKeyRequest) Reset() {
 	*x = CreateAPIKeyRequest{}
-	mi := &file_sickrock_proto_msgTypes[239]
+	mi := &file_sickrock_proto_msgTypes[241]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13177,7 +13275,7 @@ func (x *CreateAPIKeyRequest) String() string {
 func (*CreateAPIKeyRequest) ProtoMessage() {}
 
 func (x *CreateAPIKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[239]
+	mi := &file_sickrock_proto_msgTypes[241]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13190,7 +13288,7 @@ func (x *CreateAPIKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAPIKeyRequest.ProtoReflect.Descriptor instead.
 func (*CreateAPIKeyRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{239}
+	return file_sickrock_proto_rawDescGZIP(), []int{241}
 }
 
 func (x *CreateAPIKeyRequest) GetName() string {
@@ -13233,7 +13331,7 @@ type CreateAPIKeyResponse struct {
 
 func (x *CreateAPIKeyResponse) Reset() {
 	*x = CreateAPIKeyResponse{}
-	mi := &file_sickrock_proto_msgTypes[240]
+	mi := &file_sickrock_proto_msgTypes[242]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13245,7 +13343,7 @@ func (x *CreateAPIKeyResponse) String() string {
 func (*CreateAPIKeyResponse) ProtoMessage() {}
 
 func (x *CreateAPIKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[240]
+	mi := &file_sickrock_proto_msgTypes[242]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13258,7 +13356,7 @@ func (x *CreateAPIKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateAPIKeyResponse.ProtoReflect.Descriptor instead.
 func (*CreateAPIKeyResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{240}
+	return file_sickrock_proto_rawDescGZIP(), []int{242}
 }
 
 func (x *CreateAPIKeyResponse) GetSuccess() bool {
@@ -13297,7 +13395,7 @@ type GetAPIKeysRequest struct {
 
 func (x *GetAPIKeysRequest) Reset() {
 	*x = GetAPIKeysRequest{}
-	mi := &file_sickrock_proto_msgTypes[241]
+	mi := &file_sickrock_proto_msgTypes[243]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13309,7 +13407,7 @@ func (x *GetAPIKeysRequest) String() string {
 func (*GetAPIKeysRequest) ProtoMessage() {}
 
 func (x *GetAPIKeysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[241]
+	mi := &file_sickrock_proto_msgTypes[243]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13322,7 +13420,7 @@ func (x *GetAPIKeysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAPIKeysRequest.ProtoReflect.Descriptor instead.
 func (*GetAPIKeysRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{241}
+	return file_sickrock_proto_rawDescGZIP(), []int{243}
 }
 
 type GetAPIKeysResponse struct {
@@ -13338,7 +13436,7 @@ type GetAPIKeysResponse struct {
 
 func (x *GetAPIKeysResponse) Reset() {
 	*x = GetAPIKeysResponse{}
-	mi := &file_sickrock_proto_msgTypes[242]
+	mi := &file_sickrock_proto_msgTypes[244]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13350,7 +13448,7 @@ func (x *GetAPIKeysResponse) String() string {
 func (*GetAPIKeysResponse) ProtoMessage() {}
 
 func (x *GetAPIKeysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[242]
+	mi := &file_sickrock_proto_msgTypes[244]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13363,7 +13461,7 @@ func (x *GetAPIKeysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetAPIKeysResponse.ProtoReflect.Descriptor instead.
 func (*GetAPIKeysResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{242}
+	return file_sickrock_proto_rawDescGZIP(), []int{244}
 }
 
 func (x *GetAPIKeysResponse) GetApiKeys() []*APIKey {
@@ -13400,7 +13498,7 @@ type UpdateAPIKeyRequest struct {
 
 func (x *UpdateAPIKeyRequest) Reset() {
 	*x = UpdateAPIKeyRequest{}
-	mi := &file_sickrock_proto_msgTypes[243]
+	mi := &file_sickrock_proto_msgTypes[245]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13412,7 +13510,7 @@ func (x *UpdateAPIKeyRequest) String() string {
 func (*UpdateAPIKeyRequest) ProtoMessage() {}
 
 func (x *UpdateAPIKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[243]
+	mi := &file_sickrock_proto_msgTypes[245]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13425,7 +13523,7 @@ func (x *UpdateAPIKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAPIKeyRequest.ProtoReflect.Descriptor instead.
 func (*UpdateAPIKeyRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{243}
+	return file_sickrock_proto_rawDescGZIP(), []int{245}
 }
 
 func (x *UpdateAPIKeyRequest) GetApiKeyId() int32 {
@@ -13473,7 +13571,7 @@ type UpdateAPIKeyResponse struct {
 
 func (x *UpdateAPIKeyResponse) Reset() {
 	*x = UpdateAPIKeyResponse{}
-	mi := &file_sickrock_proto_msgTypes[244]
+	mi := &file_sickrock_proto_msgTypes[246]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13485,7 +13583,7 @@ func (x *UpdateAPIKeyResponse) String() string {
 func (*UpdateAPIKeyResponse) ProtoMessage() {}
 
 func (x *UpdateAPIKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[244]
+	mi := &file_sickrock_proto_msgTypes[246]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13498,7 +13596,7 @@ func (x *UpdateAPIKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UpdateAPIKeyResponse.ProtoReflect.Descriptor instead.
 func (*UpdateAPIKeyResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{244}
+	return file_sickrock_proto_rawDescGZIP(), []int{246}
 }
 
 func (x *UpdateAPIKeyResponse) GetSuccess() bool {
@@ -13524,7 +13622,7 @@ type DeleteAPIKeyRequest struct {
 
 func (x *DeleteAPIKeyRequest) Reset() {
 	*x = DeleteAPIKeyRequest{}
-	mi := &file_sickrock_proto_msgTypes[245]
+	mi := &file_sickrock_proto_msgTypes[247]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13536,7 +13634,7 @@ func (x *DeleteAPIKeyRequest) String() string {
 func (*DeleteAPIKeyRequest) ProtoMessage() {}
 
 func (x *DeleteAPIKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[245]
+	mi := &file_sickrock_proto_msgTypes[247]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13549,7 +13647,7 @@ func (x *DeleteAPIKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAPIKeyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteAPIKeyRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{245}
+	return file_sickrock_proto_rawDescGZIP(), []int{247}
 }
 
 func (x *DeleteAPIKeyRequest) GetApiKeyId() int32 {
@@ -13569,7 +13667,7 @@ type DeleteAPIKeyResponse struct {
 
 func (x *DeleteAPIKeyResponse) Reset() {
 	*x = DeleteAPIKeyResponse{}
-	mi := &file_sickrock_proto_msgTypes[246]
+	mi := &file_sickrock_proto_msgTypes[248]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13581,7 +13679,7 @@ func (x *DeleteAPIKeyResponse) String() string {
 func (*DeleteAPIKeyResponse) ProtoMessage() {}
 
 func (x *DeleteAPIKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[246]
+	mi := &file_sickrock_proto_msgTypes[248]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13594,7 +13692,7 @@ func (x *DeleteAPIKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteAPIKeyResponse.ProtoReflect.Descriptor instead.
 func (*DeleteAPIKeyResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{246}
+	return file_sickrock_proto_rawDescGZIP(), []int{248}
 }
 
 func (x *DeleteAPIKeyResponse) GetSuccess() bool {
@@ -13620,7 +13718,7 @@ type DeactivateAPIKeyRequest struct {
 
 func (x *DeactivateAPIKeyRequest) Reset() {
 	*x = DeactivateAPIKeyRequest{}
-	mi := &file_sickrock_proto_msgTypes[247]
+	mi := &file_sickrock_proto_msgTypes[249]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13632,7 +13730,7 @@ func (x *DeactivateAPIKeyRequest) String() string {
 func (*DeactivateAPIKeyRequest) ProtoMessage() {}
 
 func (x *DeactivateAPIKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[247]
+	mi := &file_sickrock_proto_msgTypes[249]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13645,7 +13743,7 @@ func (x *DeactivateAPIKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeactivateAPIKeyRequest.ProtoReflect.Descriptor instead.
 func (*DeactivateAPIKeyRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{247}
+	return file_sickrock_proto_rawDescGZIP(), []int{249}
 }
 
 func (x *DeactivateAPIKeyRequest) GetApiKeyId() int32 {
@@ -13665,7 +13763,7 @@ type DeactivateAPIKeyResponse struct {
 
 func (x *DeactivateAPIKeyResponse) Reset() {
 	*x = DeactivateAPIKeyResponse{}
-	mi := &file_sickrock_proto_msgTypes[248]
+	mi := &file_sickrock_proto_msgTypes[250]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13677,7 +13775,7 @@ func (x *DeactivateAPIKeyResponse) String() string {
 func (*DeactivateAPIKeyResponse) ProtoMessage() {}
 
 func (x *DeactivateAPIKeyResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[248]
+	mi := &file_sickrock_proto_msgTypes[250]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13690,7 +13788,7 @@ func (x *DeactivateAPIKeyResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeactivateAPIKeyResponse.ProtoReflect.Descriptor instead.
 func (*DeactivateAPIKeyResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{248}
+	return file_sickrock_proto_rawDescGZIP(), []int{250}
 }
 
 func (x *DeactivateAPIKeyResponse) GetSuccess() bool {
@@ -13724,7 +13822,7 @@ type APIKey struct {
 
 func (x *APIKey) Reset() {
 	*x = APIKey{}
-	mi := &file_sickrock_proto_msgTypes[249]
+	mi := &file_sickrock_proto_msgTypes[251]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13736,7 +13834,7 @@ func (x *APIKey) String() string {
 func (*APIKey) ProtoMessage() {}
 
 func (x *APIKey) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[249]
+	mi := &file_sickrock_proto_msgTypes[251]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13749,7 +13847,7 @@ func (x *APIKey) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use APIKey.ProtoReflect.Descriptor instead.
 func (*APIKey) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{249}
+	return file_sickrock_proto_rawDescGZIP(), []int{251}
 }
 
 func (x *APIKey) GetId() int32 {
@@ -13831,7 +13929,7 @@ type APIKeyScope struct {
 
 func (x *APIKeyScope) Reset() {
 	*x = APIKeyScope{}
-	mi := &file_sickrock_proto_msgTypes[250]
+	mi := &file_sickrock_proto_msgTypes[252]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13843,7 +13941,7 @@ func (x *APIKeyScope) String() string {
 func (*APIKeyScope) ProtoMessage() {}
 
 func (x *APIKeyScope) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[250]
+	mi := &file_sickrock_proto_msgTypes[252]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13856,7 +13954,7 @@ func (x *APIKeyScope) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use APIKeyScope.ProtoReflect.Descriptor instead.
 func (*APIKeyScope) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{250}
+	return file_sickrock_proto_rawDescGZIP(), []int{252}
 }
 
 func (x *APIKeyScope) GetRestrictPermissions() bool {
@@ -13897,7 +13995,7 @@ type APIKeyResource struct {
 
 func (x *APIKeyResource) Reset() {
 	*x = APIKeyResource{}
-	mi := &file_sickrock_proto_msgTypes[251]
+	mi := &file_sickrock_proto_msgTypes[253]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13909,7 +14007,7 @@ func (x *APIKeyResource) String() string {
 func (*APIKeyResource) ProtoMessage() {}
 
 func (x *APIKeyResource) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[251]
+	mi := &file_sickrock_proto_msgTypes[253]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13922,7 +14020,7 @@ func (x *APIKeyResource) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use APIKeyResource.ProtoReflect.Descriptor instead.
 func (*APIKeyResource) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{251}
+	return file_sickrock_proto_rawDescGZIP(), []int{253}
 }
 
 func (x *APIKeyResource) GetType() string {
@@ -13950,7 +14048,7 @@ type APIKeyResourceOption struct {
 
 func (x *APIKeyResourceOption) Reset() {
 	*x = APIKeyResourceOption{}
-	mi := &file_sickrock_proto_msgTypes[252]
+	mi := &file_sickrock_proto_msgTypes[254]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -13962,7 +14060,7 @@ func (x *APIKeyResourceOption) String() string {
 func (*APIKeyResourceOption) ProtoMessage() {}
 
 func (x *APIKeyResourceOption) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[252]
+	mi := &file_sickrock_proto_msgTypes[254]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -13975,7 +14073,7 @@ func (x *APIKeyResourceOption) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use APIKeyResourceOption.ProtoReflect.Descriptor instead.
 func (*APIKeyResourceOption) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{252}
+	return file_sickrock_proto_rawDescGZIP(), []int{254}
 }
 
 func (x *APIKeyResourceOption) GetType() string {
@@ -14019,7 +14117,7 @@ type ConditionalFormattingRule struct {
 
 func (x *ConditionalFormattingRule) Reset() {
 	*x = ConditionalFormattingRule{}
-	mi := &file_sickrock_proto_msgTypes[253]
+	mi := &file_sickrock_proto_msgTypes[255]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14031,7 +14129,7 @@ func (x *ConditionalFormattingRule) String() string {
 func (*ConditionalFormattingRule) ProtoMessage() {}
 
 func (x *ConditionalFormattingRule) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[253]
+	mi := &file_sickrock_proto_msgTypes[255]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14044,7 +14142,7 @@ func (x *ConditionalFormattingRule) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ConditionalFormattingRule.ProtoReflect.Descriptor instead.
 func (*ConditionalFormattingRule) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{253}
+	return file_sickrock_proto_rawDescGZIP(), []int{255}
 }
 
 func (x *ConditionalFormattingRule) GetId() int32 {
@@ -14133,7 +14231,7 @@ type GetConditionalFormattingRulesRequest struct {
 
 func (x *GetConditionalFormattingRulesRequest) Reset() {
 	*x = GetConditionalFormattingRulesRequest{}
-	mi := &file_sickrock_proto_msgTypes[254]
+	mi := &file_sickrock_proto_msgTypes[256]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14145,7 +14243,7 @@ func (x *GetConditionalFormattingRulesRequest) String() string {
 func (*GetConditionalFormattingRulesRequest) ProtoMessage() {}
 
 func (x *GetConditionalFormattingRulesRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[254]
+	mi := &file_sickrock_proto_msgTypes[256]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14158,7 +14256,7 @@ func (x *GetConditionalFormattingRulesRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use GetConditionalFormattingRulesRequest.ProtoReflect.Descriptor instead.
 func (*GetConditionalFormattingRulesRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{254}
+	return file_sickrock_proto_rawDescGZIP(), []int{256}
 }
 
 func (x *GetConditionalFormattingRulesRequest) GetTableName() string {
@@ -14177,7 +14275,7 @@ type GetConditionalFormattingRulesResponse struct {
 
 func (x *GetConditionalFormattingRulesResponse) Reset() {
 	*x = GetConditionalFormattingRulesResponse{}
-	mi := &file_sickrock_proto_msgTypes[255]
+	mi := &file_sickrock_proto_msgTypes[257]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14189,7 +14287,7 @@ func (x *GetConditionalFormattingRulesResponse) String() string {
 func (*GetConditionalFormattingRulesResponse) ProtoMessage() {}
 
 func (x *GetConditionalFormattingRulesResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[255]
+	mi := &file_sickrock_proto_msgTypes[257]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14202,7 +14300,7 @@ func (x *GetConditionalFormattingRulesResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use GetConditionalFormattingRulesResponse.ProtoReflect.Descriptor instead.
 func (*GetConditionalFormattingRulesResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{255}
+	return file_sickrock_proto_rawDescGZIP(), []int{257}
 }
 
 func (x *GetConditionalFormattingRulesResponse) GetRules() []*ConditionalFormattingRule {
@@ -14227,7 +14325,7 @@ type CreateConditionalFormattingRuleRequest struct {
 
 func (x *CreateConditionalFormattingRuleRequest) Reset() {
 	*x = CreateConditionalFormattingRuleRequest{}
-	mi := &file_sickrock_proto_msgTypes[256]
+	mi := &file_sickrock_proto_msgTypes[258]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14239,7 +14337,7 @@ func (x *CreateConditionalFormattingRuleRequest) String() string {
 func (*CreateConditionalFormattingRuleRequest) ProtoMessage() {}
 
 func (x *CreateConditionalFormattingRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[256]
+	mi := &file_sickrock_proto_msgTypes[258]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14252,7 +14350,7 @@ func (x *CreateConditionalFormattingRuleRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use CreateConditionalFormattingRuleRequest.ProtoReflect.Descriptor instead.
 func (*CreateConditionalFormattingRuleRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{256}
+	return file_sickrock_proto_rawDescGZIP(), []int{258}
 }
 
 func (x *CreateConditionalFormattingRuleRequest) GetTableName() string {
@@ -14315,7 +14413,7 @@ type CreateConditionalFormattingRuleResponse struct {
 
 func (x *CreateConditionalFormattingRuleResponse) Reset() {
 	*x = CreateConditionalFormattingRuleResponse{}
-	mi := &file_sickrock_proto_msgTypes[257]
+	mi := &file_sickrock_proto_msgTypes[259]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14327,7 +14425,7 @@ func (x *CreateConditionalFormattingRuleResponse) String() string {
 func (*CreateConditionalFormattingRuleResponse) ProtoMessage() {}
 
 func (x *CreateConditionalFormattingRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[257]
+	mi := &file_sickrock_proto_msgTypes[259]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14340,7 +14438,7 @@ func (x *CreateConditionalFormattingRuleResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use CreateConditionalFormattingRuleResponse.ProtoReflect.Descriptor instead.
 func (*CreateConditionalFormattingRuleResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{257}
+	return file_sickrock_proto_rawDescGZIP(), []int{259}
 }
 
 func (x *CreateConditionalFormattingRuleResponse) GetSuccess() bool {
@@ -14373,7 +14471,7 @@ type DeleteConditionalFormattingRuleRequest struct {
 
 func (x *DeleteConditionalFormattingRuleRequest) Reset() {
 	*x = DeleteConditionalFormattingRuleRequest{}
-	mi := &file_sickrock_proto_msgTypes[258]
+	mi := &file_sickrock_proto_msgTypes[260]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14385,7 +14483,7 @@ func (x *DeleteConditionalFormattingRuleRequest) String() string {
 func (*DeleteConditionalFormattingRuleRequest) ProtoMessage() {}
 
 func (x *DeleteConditionalFormattingRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[258]
+	mi := &file_sickrock_proto_msgTypes[260]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14398,7 +14496,7 @@ func (x *DeleteConditionalFormattingRuleRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use DeleteConditionalFormattingRuleRequest.ProtoReflect.Descriptor instead.
 func (*DeleteConditionalFormattingRuleRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{258}
+	return file_sickrock_proto_rawDescGZIP(), []int{260}
 }
 
 func (x *DeleteConditionalFormattingRuleRequest) GetRuleId() int32 {
@@ -14418,7 +14516,7 @@ type DeleteConditionalFormattingRuleResponse struct {
 
 func (x *DeleteConditionalFormattingRuleResponse) Reset() {
 	*x = DeleteConditionalFormattingRuleResponse{}
-	mi := &file_sickrock_proto_msgTypes[259]
+	mi := &file_sickrock_proto_msgTypes[261]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14430,7 +14528,7 @@ func (x *DeleteConditionalFormattingRuleResponse) String() string {
 func (*DeleteConditionalFormattingRuleResponse) ProtoMessage() {}
 
 func (x *DeleteConditionalFormattingRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[259]
+	mi := &file_sickrock_proto_msgTypes[261]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14443,7 +14541,7 @@ func (x *DeleteConditionalFormattingRuleResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use DeleteConditionalFormattingRuleResponse.ProtoReflect.Descriptor instead.
 func (*DeleteConditionalFormattingRuleResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{259}
+	return file_sickrock_proto_rawDescGZIP(), []int{261}
 }
 
 func (x *DeleteConditionalFormattingRuleResponse) GetSuccess() bool {
@@ -14477,7 +14575,7 @@ type UpdateConditionalFormattingRuleRequest struct {
 
 func (x *UpdateConditionalFormattingRuleRequest) Reset() {
 	*x = UpdateConditionalFormattingRuleRequest{}
-	mi := &file_sickrock_proto_msgTypes[260]
+	mi := &file_sickrock_proto_msgTypes[262]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14489,7 +14587,7 @@ func (x *UpdateConditionalFormattingRuleRequest) String() string {
 func (*UpdateConditionalFormattingRuleRequest) ProtoMessage() {}
 
 func (x *UpdateConditionalFormattingRuleRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[260]
+	mi := &file_sickrock_proto_msgTypes[262]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14502,7 +14600,7 @@ func (x *UpdateConditionalFormattingRuleRequest) ProtoReflect() protoreflect.Mes
 
 // Deprecated: Use UpdateConditionalFormattingRuleRequest.ProtoReflect.Descriptor instead.
 func (*UpdateConditionalFormattingRuleRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{260}
+	return file_sickrock_proto_rawDescGZIP(), []int{262}
 }
 
 func (x *UpdateConditionalFormattingRuleRequest) GetRuleId() int32 {
@@ -14578,7 +14676,7 @@ type UpdateConditionalFormattingRuleResponse struct {
 
 func (x *UpdateConditionalFormattingRuleResponse) Reset() {
 	*x = UpdateConditionalFormattingRuleResponse{}
-	mi := &file_sickrock_proto_msgTypes[261]
+	mi := &file_sickrock_proto_msgTypes[263]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14590,7 +14688,7 @@ func (x *UpdateConditionalFormattingRuleResponse) String() string {
 func (*UpdateConditionalFormattingRuleResponse) ProtoMessage() {}
 
 func (x *UpdateConditionalFormattingRuleResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[261]
+	mi := &file_sickrock_proto_msgTypes[263]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14603,7 +14701,7 @@ func (x *UpdateConditionalFormattingRuleResponse) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use UpdateConditionalFormattingRuleResponse.ProtoReflect.Descriptor instead.
 func (*UpdateConditionalFormattingRuleResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{261}
+	return file_sickrock_proto_rawDescGZIP(), []int{263}
 }
 
 func (x *UpdateConditionalFormattingRuleResponse) GetSuccess() bool {
@@ -14633,7 +14731,7 @@ type NotificationEvent struct {
 
 func (x *NotificationEvent) Reset() {
 	*x = NotificationEvent{}
-	mi := &file_sickrock_proto_msgTypes[262]
+	mi := &file_sickrock_proto_msgTypes[264]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14645,7 +14743,7 @@ func (x *NotificationEvent) String() string {
 func (*NotificationEvent) ProtoMessage() {}
 
 func (x *NotificationEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[262]
+	mi := &file_sickrock_proto_msgTypes[264]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14658,7 +14756,7 @@ func (x *NotificationEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotificationEvent.ProtoReflect.Descriptor instead.
 func (*NotificationEvent) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{262}
+	return file_sickrock_proto_rawDescGZIP(), []int{264}
 }
 
 func (x *NotificationEvent) GetId() int32 {
@@ -14705,7 +14803,7 @@ type UserNotificationChannel struct {
 
 func (x *UserNotificationChannel) Reset() {
 	*x = UserNotificationChannel{}
-	mi := &file_sickrock_proto_msgTypes[263]
+	mi := &file_sickrock_proto_msgTypes[265]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14717,7 +14815,7 @@ func (x *UserNotificationChannel) String() string {
 func (*UserNotificationChannel) ProtoMessage() {}
 
 func (x *UserNotificationChannel) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[263]
+	mi := &file_sickrock_proto_msgTypes[265]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14730,7 +14828,7 @@ func (x *UserNotificationChannel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserNotificationChannel.ProtoReflect.Descriptor instead.
 func (*UserNotificationChannel) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{263}
+	return file_sickrock_proto_rawDescGZIP(), []int{265}
 }
 
 func (x *UserNotificationChannel) GetId() int32 {
@@ -14804,7 +14902,7 @@ type UserNotificationSubscription struct {
 
 func (x *UserNotificationSubscription) Reset() {
 	*x = UserNotificationSubscription{}
-	mi := &file_sickrock_proto_msgTypes[264]
+	mi := &file_sickrock_proto_msgTypes[266]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14816,7 +14914,7 @@ func (x *UserNotificationSubscription) String() string {
 func (*UserNotificationSubscription) ProtoMessage() {}
 
 func (x *UserNotificationSubscription) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[264]
+	mi := &file_sickrock_proto_msgTypes[266]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14829,7 +14927,7 @@ func (x *UserNotificationSubscription) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use UserNotificationSubscription.ProtoReflect.Descriptor instead.
 func (*UserNotificationSubscription) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{264}
+	return file_sickrock_proto_rawDescGZIP(), []int{266}
 }
 
 func (x *UserNotificationSubscription) GetId() int32 {
@@ -14889,7 +14987,7 @@ type GetNotificationEventsRequest struct {
 
 func (x *GetNotificationEventsRequest) Reset() {
 	*x = GetNotificationEventsRequest{}
-	mi := &file_sickrock_proto_msgTypes[265]
+	mi := &file_sickrock_proto_msgTypes[267]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14901,7 +14999,7 @@ func (x *GetNotificationEventsRequest) String() string {
 func (*GetNotificationEventsRequest) ProtoMessage() {}
 
 func (x *GetNotificationEventsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[265]
+	mi := &file_sickrock_proto_msgTypes[267]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14914,7 +15012,7 @@ func (x *GetNotificationEventsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNotificationEventsRequest.ProtoReflect.Descriptor instead.
 func (*GetNotificationEventsRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{265}
+	return file_sickrock_proto_rawDescGZIP(), []int{267}
 }
 
 type GetNotificationEventsResponse struct {
@@ -14926,7 +15024,7 @@ type GetNotificationEventsResponse struct {
 
 func (x *GetNotificationEventsResponse) Reset() {
 	*x = GetNotificationEventsResponse{}
-	mi := &file_sickrock_proto_msgTypes[266]
+	mi := &file_sickrock_proto_msgTypes[268]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14938,7 +15036,7 @@ func (x *GetNotificationEventsResponse) String() string {
 func (*GetNotificationEventsResponse) ProtoMessage() {}
 
 func (x *GetNotificationEventsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[266]
+	mi := &file_sickrock_proto_msgTypes[268]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14951,7 +15049,7 @@ func (x *GetNotificationEventsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetNotificationEventsResponse.ProtoReflect.Descriptor instead.
 func (*GetNotificationEventsResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{266}
+	return file_sickrock_proto_rawDescGZIP(), []int{268}
 }
 
 func (x *GetNotificationEventsResponse) GetEvents() []*NotificationEvent {
@@ -14969,7 +15067,7 @@ type GetUserNotificationChannelsRequest struct {
 
 func (x *GetUserNotificationChannelsRequest) Reset() {
 	*x = GetUserNotificationChannelsRequest{}
-	mi := &file_sickrock_proto_msgTypes[267]
+	mi := &file_sickrock_proto_msgTypes[269]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -14981,7 +15079,7 @@ func (x *GetUserNotificationChannelsRequest) String() string {
 func (*GetUserNotificationChannelsRequest) ProtoMessage() {}
 
 func (x *GetUserNotificationChannelsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[267]
+	mi := &file_sickrock_proto_msgTypes[269]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -14994,7 +15092,7 @@ func (x *GetUserNotificationChannelsRequest) ProtoReflect() protoreflect.Message
 
 // Deprecated: Use GetUserNotificationChannelsRequest.ProtoReflect.Descriptor instead.
 func (*GetUserNotificationChannelsRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{267}
+	return file_sickrock_proto_rawDescGZIP(), []int{269}
 }
 
 type GetUserNotificationChannelsResponse struct {
@@ -15006,7 +15104,7 @@ type GetUserNotificationChannelsResponse struct {
 
 func (x *GetUserNotificationChannelsResponse) Reset() {
 	*x = GetUserNotificationChannelsResponse{}
-	mi := &file_sickrock_proto_msgTypes[268]
+	mi := &file_sickrock_proto_msgTypes[270]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15018,7 +15116,7 @@ func (x *GetUserNotificationChannelsResponse) String() string {
 func (*GetUserNotificationChannelsResponse) ProtoMessage() {}
 
 func (x *GetUserNotificationChannelsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[268]
+	mi := &file_sickrock_proto_msgTypes[270]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15031,7 +15129,7 @@ func (x *GetUserNotificationChannelsResponse) ProtoReflect() protoreflect.Messag
 
 // Deprecated: Use GetUserNotificationChannelsResponse.ProtoReflect.Descriptor instead.
 func (*GetUserNotificationChannelsResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{268}
+	return file_sickrock_proto_rawDescGZIP(), []int{270}
 }
 
 func (x *GetUserNotificationChannelsResponse) GetChannels() []*UserNotificationChannel {
@@ -15052,7 +15150,7 @@ type CreateUserNotificationChannelRequest struct {
 
 func (x *CreateUserNotificationChannelRequest) Reset() {
 	*x = CreateUserNotificationChannelRequest{}
-	mi := &file_sickrock_proto_msgTypes[269]
+	mi := &file_sickrock_proto_msgTypes[271]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15064,7 +15162,7 @@ func (x *CreateUserNotificationChannelRequest) String() string {
 func (*CreateUserNotificationChannelRequest) ProtoMessage() {}
 
 func (x *CreateUserNotificationChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[269]
+	mi := &file_sickrock_proto_msgTypes[271]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15077,7 +15175,7 @@ func (x *CreateUserNotificationChannelRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use CreateUserNotificationChannelRequest.ProtoReflect.Descriptor instead.
 func (*CreateUserNotificationChannelRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{269}
+	return file_sickrock_proto_rawDescGZIP(), []int{271}
 }
 
 func (x *CreateUserNotificationChannelRequest) GetChannelType() string {
@@ -15112,7 +15210,7 @@ type CreateUserNotificationChannelResponse struct {
 
 func (x *CreateUserNotificationChannelResponse) Reset() {
 	*x = CreateUserNotificationChannelResponse{}
-	mi := &file_sickrock_proto_msgTypes[270]
+	mi := &file_sickrock_proto_msgTypes[272]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15124,7 +15222,7 @@ func (x *CreateUserNotificationChannelResponse) String() string {
 func (*CreateUserNotificationChannelResponse) ProtoMessage() {}
 
 func (x *CreateUserNotificationChannelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[270]
+	mi := &file_sickrock_proto_msgTypes[272]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15137,7 +15235,7 @@ func (x *CreateUserNotificationChannelResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use CreateUserNotificationChannelResponse.ProtoReflect.Descriptor instead.
 func (*CreateUserNotificationChannelResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{270}
+	return file_sickrock_proto_rawDescGZIP(), []int{272}
 }
 
 func (x *CreateUserNotificationChannelResponse) GetSuccess() bool {
@@ -15173,7 +15271,7 @@ type UpdateUserNotificationChannelRequest struct {
 
 func (x *UpdateUserNotificationChannelRequest) Reset() {
 	*x = UpdateUserNotificationChannelRequest{}
-	mi := &file_sickrock_proto_msgTypes[271]
+	mi := &file_sickrock_proto_msgTypes[273]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15185,7 +15283,7 @@ func (x *UpdateUserNotificationChannelRequest) String() string {
 func (*UpdateUserNotificationChannelRequest) ProtoMessage() {}
 
 func (x *UpdateUserNotificationChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[271]
+	mi := &file_sickrock_proto_msgTypes[273]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15198,7 +15296,7 @@ func (x *UpdateUserNotificationChannelRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use UpdateUserNotificationChannelRequest.ProtoReflect.Descriptor instead.
 func (*UpdateUserNotificationChannelRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{271}
+	return file_sickrock_proto_rawDescGZIP(), []int{273}
 }
 
 func (x *UpdateUserNotificationChannelRequest) GetChannelId() int32 {
@@ -15239,7 +15337,7 @@ type UpdateUserNotificationChannelResponse struct {
 
 func (x *UpdateUserNotificationChannelResponse) Reset() {
 	*x = UpdateUserNotificationChannelResponse{}
-	mi := &file_sickrock_proto_msgTypes[272]
+	mi := &file_sickrock_proto_msgTypes[274]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15251,7 +15349,7 @@ func (x *UpdateUserNotificationChannelResponse) String() string {
 func (*UpdateUserNotificationChannelResponse) ProtoMessage() {}
 
 func (x *UpdateUserNotificationChannelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[272]
+	mi := &file_sickrock_proto_msgTypes[274]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15264,7 +15362,7 @@ func (x *UpdateUserNotificationChannelResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use UpdateUserNotificationChannelResponse.ProtoReflect.Descriptor instead.
 func (*UpdateUserNotificationChannelResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{272}
+	return file_sickrock_proto_rawDescGZIP(), []int{274}
 }
 
 func (x *UpdateUserNotificationChannelResponse) GetSuccess() bool {
@@ -15290,7 +15388,7 @@ type DeleteUserNotificationChannelRequest struct {
 
 func (x *DeleteUserNotificationChannelRequest) Reset() {
 	*x = DeleteUserNotificationChannelRequest{}
-	mi := &file_sickrock_proto_msgTypes[273]
+	mi := &file_sickrock_proto_msgTypes[275]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15302,7 +15400,7 @@ func (x *DeleteUserNotificationChannelRequest) String() string {
 func (*DeleteUserNotificationChannelRequest) ProtoMessage() {}
 
 func (x *DeleteUserNotificationChannelRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[273]
+	mi := &file_sickrock_proto_msgTypes[275]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15315,7 +15413,7 @@ func (x *DeleteUserNotificationChannelRequest) ProtoReflect() protoreflect.Messa
 
 // Deprecated: Use DeleteUserNotificationChannelRequest.ProtoReflect.Descriptor instead.
 func (*DeleteUserNotificationChannelRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{273}
+	return file_sickrock_proto_rawDescGZIP(), []int{275}
 }
 
 func (x *DeleteUserNotificationChannelRequest) GetChannelId() int32 {
@@ -15335,7 +15433,7 @@ type DeleteUserNotificationChannelResponse struct {
 
 func (x *DeleteUserNotificationChannelResponse) Reset() {
 	*x = DeleteUserNotificationChannelResponse{}
-	mi := &file_sickrock_proto_msgTypes[274]
+	mi := &file_sickrock_proto_msgTypes[276]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15347,7 +15445,7 @@ func (x *DeleteUserNotificationChannelResponse) String() string {
 func (*DeleteUserNotificationChannelResponse) ProtoMessage() {}
 
 func (x *DeleteUserNotificationChannelResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[274]
+	mi := &file_sickrock_proto_msgTypes[276]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15360,7 +15458,7 @@ func (x *DeleteUserNotificationChannelResponse) ProtoReflect() protoreflect.Mess
 
 // Deprecated: Use DeleteUserNotificationChannelResponse.ProtoReflect.Descriptor instead.
 func (*DeleteUserNotificationChannelResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{274}
+	return file_sickrock_proto_rawDescGZIP(), []int{276}
 }
 
 func (x *DeleteUserNotificationChannelResponse) GetSuccess() bool {
@@ -15387,7 +15485,7 @@ type SendTestNotificationRequest struct {
 
 func (x *SendTestNotificationRequest) Reset() {
 	*x = SendTestNotificationRequest{}
-	mi := &file_sickrock_proto_msgTypes[275]
+	mi := &file_sickrock_proto_msgTypes[277]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15399,7 +15497,7 @@ func (x *SendTestNotificationRequest) String() string {
 func (*SendTestNotificationRequest) ProtoMessage() {}
 
 func (x *SendTestNotificationRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[275]
+	mi := &file_sickrock_proto_msgTypes[277]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15412,7 +15510,7 @@ func (x *SendTestNotificationRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendTestNotificationRequest.ProtoReflect.Descriptor instead.
 func (*SendTestNotificationRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{275}
+	return file_sickrock_proto_rawDescGZIP(), []int{277}
 }
 
 func (x *SendTestNotificationRequest) GetChannelId() int32 {
@@ -15433,7 +15531,7 @@ type SendTestNotificationResponse struct {
 
 func (x *SendTestNotificationResponse) Reset() {
 	*x = SendTestNotificationResponse{}
-	mi := &file_sickrock_proto_msgTypes[276]
+	mi := &file_sickrock_proto_msgTypes[278]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15445,7 +15543,7 @@ func (x *SendTestNotificationResponse) String() string {
 func (*SendTestNotificationResponse) ProtoMessage() {}
 
 func (x *SendTestNotificationResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[276]
+	mi := &file_sickrock_proto_msgTypes[278]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15458,7 +15556,7 @@ func (x *SendTestNotificationResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SendTestNotificationResponse.ProtoReflect.Descriptor instead.
 func (*SendTestNotificationResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{276}
+	return file_sickrock_proto_rawDescGZIP(), []int{278}
 }
 
 func (x *SendTestNotificationResponse) GetSuccess() bool {
@@ -15483,7 +15581,7 @@ type GetUserNotificationSubscriptionsRequest struct {
 
 func (x *GetUserNotificationSubscriptionsRequest) Reset() {
 	*x = GetUserNotificationSubscriptionsRequest{}
-	mi := &file_sickrock_proto_msgTypes[277]
+	mi := &file_sickrock_proto_msgTypes[279]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15495,7 +15593,7 @@ func (x *GetUserNotificationSubscriptionsRequest) String() string {
 func (*GetUserNotificationSubscriptionsRequest) ProtoMessage() {}
 
 func (x *GetUserNotificationSubscriptionsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[277]
+	mi := &file_sickrock_proto_msgTypes[279]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15508,7 +15606,7 @@ func (x *GetUserNotificationSubscriptionsRequest) ProtoReflect() protoreflect.Me
 
 // Deprecated: Use GetUserNotificationSubscriptionsRequest.ProtoReflect.Descriptor instead.
 func (*GetUserNotificationSubscriptionsRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{277}
+	return file_sickrock_proto_rawDescGZIP(), []int{279}
 }
 
 type GetUserNotificationSubscriptionsResponse struct {
@@ -15520,7 +15618,7 @@ type GetUserNotificationSubscriptionsResponse struct {
 
 func (x *GetUserNotificationSubscriptionsResponse) Reset() {
 	*x = GetUserNotificationSubscriptionsResponse{}
-	mi := &file_sickrock_proto_msgTypes[278]
+	mi := &file_sickrock_proto_msgTypes[280]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15532,7 +15630,7 @@ func (x *GetUserNotificationSubscriptionsResponse) String() string {
 func (*GetUserNotificationSubscriptionsResponse) ProtoMessage() {}
 
 func (x *GetUserNotificationSubscriptionsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[278]
+	mi := &file_sickrock_proto_msgTypes[280]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15545,7 +15643,7 @@ func (x *GetUserNotificationSubscriptionsResponse) ProtoReflect() protoreflect.M
 
 // Deprecated: Use GetUserNotificationSubscriptionsResponse.ProtoReflect.Descriptor instead.
 func (*GetUserNotificationSubscriptionsResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{278}
+	return file_sickrock_proto_rawDescGZIP(), []int{280}
 }
 
 func (x *GetUserNotificationSubscriptionsResponse) GetSubscriptions() []*UserNotificationSubscription {
@@ -15565,7 +15663,7 @@ type CreateUserNotificationSubscriptionRequest struct {
 
 func (x *CreateUserNotificationSubscriptionRequest) Reset() {
 	*x = CreateUserNotificationSubscriptionRequest{}
-	mi := &file_sickrock_proto_msgTypes[279]
+	mi := &file_sickrock_proto_msgTypes[281]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15577,7 +15675,7 @@ func (x *CreateUserNotificationSubscriptionRequest) String() string {
 func (*CreateUserNotificationSubscriptionRequest) ProtoMessage() {}
 
 func (x *CreateUserNotificationSubscriptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[279]
+	mi := &file_sickrock_proto_msgTypes[281]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15590,7 +15688,7 @@ func (x *CreateUserNotificationSubscriptionRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use CreateUserNotificationSubscriptionRequest.ProtoReflect.Descriptor instead.
 func (*CreateUserNotificationSubscriptionRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{279}
+	return file_sickrock_proto_rawDescGZIP(), []int{281}
 }
 
 func (x *CreateUserNotificationSubscriptionRequest) GetEventCode() string {
@@ -15618,7 +15716,7 @@ type CreateUserNotificationSubscriptionResponse struct {
 
 func (x *CreateUserNotificationSubscriptionResponse) Reset() {
 	*x = CreateUserNotificationSubscriptionResponse{}
-	mi := &file_sickrock_proto_msgTypes[280]
+	mi := &file_sickrock_proto_msgTypes[282]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15630,7 +15728,7 @@ func (x *CreateUserNotificationSubscriptionResponse) String() string {
 func (*CreateUserNotificationSubscriptionResponse) ProtoMessage() {}
 
 func (x *CreateUserNotificationSubscriptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[280]
+	mi := &file_sickrock_proto_msgTypes[282]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15643,7 +15741,7 @@ func (x *CreateUserNotificationSubscriptionResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use CreateUserNotificationSubscriptionResponse.ProtoReflect.Descriptor instead.
 func (*CreateUserNotificationSubscriptionResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{280}
+	return file_sickrock_proto_rawDescGZIP(), []int{282}
 }
 
 func (x *CreateUserNotificationSubscriptionResponse) GetSuccess() bool {
@@ -15676,7 +15774,7 @@ type DeleteUserNotificationSubscriptionRequest struct {
 
 func (x *DeleteUserNotificationSubscriptionRequest) Reset() {
 	*x = DeleteUserNotificationSubscriptionRequest{}
-	mi := &file_sickrock_proto_msgTypes[281]
+	mi := &file_sickrock_proto_msgTypes[283]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15688,7 +15786,7 @@ func (x *DeleteUserNotificationSubscriptionRequest) String() string {
 func (*DeleteUserNotificationSubscriptionRequest) ProtoMessage() {}
 
 func (x *DeleteUserNotificationSubscriptionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[281]
+	mi := &file_sickrock_proto_msgTypes[283]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15701,7 +15799,7 @@ func (x *DeleteUserNotificationSubscriptionRequest) ProtoReflect() protoreflect.
 
 // Deprecated: Use DeleteUserNotificationSubscriptionRequest.ProtoReflect.Descriptor instead.
 func (*DeleteUserNotificationSubscriptionRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{281}
+	return file_sickrock_proto_rawDescGZIP(), []int{283}
 }
 
 func (x *DeleteUserNotificationSubscriptionRequest) GetSubscriptionId() int32 {
@@ -15721,7 +15819,7 @@ type DeleteUserNotificationSubscriptionResponse struct {
 
 func (x *DeleteUserNotificationSubscriptionResponse) Reset() {
 	*x = DeleteUserNotificationSubscriptionResponse{}
-	mi := &file_sickrock_proto_msgTypes[282]
+	mi := &file_sickrock_proto_msgTypes[284]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15733,7 +15831,7 @@ func (x *DeleteUserNotificationSubscriptionResponse) String() string {
 func (*DeleteUserNotificationSubscriptionResponse) ProtoMessage() {}
 
 func (x *DeleteUserNotificationSubscriptionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[282]
+	mi := &file_sickrock_proto_msgTypes[284]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15746,7 +15844,7 @@ func (x *DeleteUserNotificationSubscriptionResponse) ProtoReflect() protoreflect
 
 // Deprecated: Use DeleteUserNotificationSubscriptionResponse.ProtoReflect.Descriptor instead.
 func (*DeleteUserNotificationSubscriptionResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{282}
+	return file_sickrock_proto_rawDescGZIP(), []int{284}
 }
 
 func (x *DeleteUserNotificationSubscriptionResponse) GetSuccess() bool {
@@ -15773,7 +15871,7 @@ type ListNotifiableUsersRequest struct {
 
 func (x *ListNotifiableUsersRequest) Reset() {
 	*x = ListNotifiableUsersRequest{}
-	mi := &file_sickrock_proto_msgTypes[283]
+	mi := &file_sickrock_proto_msgTypes[285]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15785,7 +15883,7 @@ func (x *ListNotifiableUsersRequest) String() string {
 func (*ListNotifiableUsersRequest) ProtoMessage() {}
 
 func (x *ListNotifiableUsersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[283]
+	mi := &file_sickrock_proto_msgTypes[285]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15798,7 +15896,7 @@ func (x *ListNotifiableUsersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNotifiableUsersRequest.ProtoReflect.Descriptor instead.
 func (*ListNotifiableUsersRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{283}
+	return file_sickrock_proto_rawDescGZIP(), []int{285}
 }
 
 type NotifiableUser struct {
@@ -15811,7 +15909,7 @@ type NotifiableUser struct {
 
 func (x *NotifiableUser) Reset() {
 	*x = NotifiableUser{}
-	mi := &file_sickrock_proto_msgTypes[284]
+	mi := &file_sickrock_proto_msgTypes[286]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15823,7 +15921,7 @@ func (x *NotifiableUser) String() string {
 func (*NotifiableUser) ProtoMessage() {}
 
 func (x *NotifiableUser) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[284]
+	mi := &file_sickrock_proto_msgTypes[286]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15836,7 +15934,7 @@ func (x *NotifiableUser) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotifiableUser.ProtoReflect.Descriptor instead.
 func (*NotifiableUser) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{284}
+	return file_sickrock_proto_rawDescGZIP(), []int{286}
 }
 
 func (x *NotifiableUser) GetId() int32 {
@@ -15862,7 +15960,7 @@ type ListNotifiableUsersResponse struct {
 
 func (x *ListNotifiableUsersResponse) Reset() {
 	*x = ListNotifiableUsersResponse{}
-	mi := &file_sickrock_proto_msgTypes[285]
+	mi := &file_sickrock_proto_msgTypes[287]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15874,7 +15972,7 @@ func (x *ListNotifiableUsersResponse) String() string {
 func (*ListNotifiableUsersResponse) ProtoMessage() {}
 
 func (x *ListNotifiableUsersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[285]
+	mi := &file_sickrock_proto_msgTypes[287]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15887,7 +15985,7 @@ func (x *ListNotifiableUsersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListNotifiableUsersResponse.ProtoReflect.Descriptor instead.
 func (*ListNotifiableUsersResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{285}
+	return file_sickrock_proto_rawDescGZIP(), []int{287}
 }
 
 func (x *ListNotifiableUsersResponse) GetUsers() []*NotifiableUser {
@@ -15910,7 +16008,7 @@ type NotifyUsersRequest struct {
 
 func (x *NotifyUsersRequest) Reset() {
 	*x = NotifyUsersRequest{}
-	mi := &file_sickrock_proto_msgTypes[286]
+	mi := &file_sickrock_proto_msgTypes[288]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15922,7 +16020,7 @@ func (x *NotifyUsersRequest) String() string {
 func (*NotifyUsersRequest) ProtoMessage() {}
 
 func (x *NotifyUsersRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[286]
+	mi := &file_sickrock_proto_msgTypes[288]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -15935,7 +16033,7 @@ func (x *NotifyUsersRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotifyUsersRequest.ProtoReflect.Descriptor instead.
 func (*NotifyUsersRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{286}
+	return file_sickrock_proto_rawDescGZIP(), []int{288}
 }
 
 func (x *NotifyUsersRequest) GetRecipientUserIds() []int32 {
@@ -15979,7 +16077,7 @@ type NotifyUserResult struct {
 
 func (x *NotifyUserResult) Reset() {
 	*x = NotifyUserResult{}
-	mi := &file_sickrock_proto_msgTypes[287]
+	mi := &file_sickrock_proto_msgTypes[289]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -15991,7 +16089,7 @@ func (x *NotifyUserResult) String() string {
 func (*NotifyUserResult) ProtoMessage() {}
 
 func (x *NotifyUserResult) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[287]
+	mi := &file_sickrock_proto_msgTypes[289]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16004,7 +16102,7 @@ func (x *NotifyUserResult) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotifyUserResult.ProtoReflect.Descriptor instead.
 func (*NotifyUserResult) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{287}
+	return file_sickrock_proto_rawDescGZIP(), []int{289}
 }
 
 func (x *NotifyUserResult) GetUserId() int32 {
@@ -16044,7 +16142,7 @@ type NotifyUsersResponse struct {
 
 func (x *NotifyUsersResponse) Reset() {
 	*x = NotifyUsersResponse{}
-	mi := &file_sickrock_proto_msgTypes[288]
+	mi := &file_sickrock_proto_msgTypes[290]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16056,7 +16154,7 @@ func (x *NotifyUsersResponse) String() string {
 func (*NotifyUsersResponse) ProtoMessage() {}
 
 func (x *NotifyUsersResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[288]
+	mi := &file_sickrock_proto_msgTypes[290]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16069,7 +16167,7 @@ func (x *NotifyUsersResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use NotifyUsersResponse.ProtoReflect.Descriptor instead.
 func (*NotifyUsersResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{288}
+	return file_sickrock_proto_rawDescGZIP(), []int{290}
 }
 
 func (x *NotifyUsersResponse) GetResults() []*NotifyUserResult {
@@ -16089,7 +16187,7 @@ type GetTickListStateRequest struct {
 
 func (x *GetTickListStateRequest) Reset() {
 	*x = GetTickListStateRequest{}
-	mi := &file_sickrock_proto_msgTypes[289]
+	mi := &file_sickrock_proto_msgTypes[291]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16101,7 +16199,7 @@ func (x *GetTickListStateRequest) String() string {
 func (*GetTickListStateRequest) ProtoMessage() {}
 
 func (x *GetTickListStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[289]
+	mi := &file_sickrock_proto_msgTypes[291]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16114,7 +16212,7 @@ func (x *GetTickListStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTickListStateRequest.ProtoReflect.Descriptor instead.
 func (*GetTickListStateRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{289}
+	return file_sickrock_proto_rawDescGZIP(), []int{291}
 }
 
 func (x *GetTickListStateRequest) GetTcName() string {
@@ -16133,7 +16231,7 @@ type GetTickListStateResponse struct {
 
 func (x *GetTickListStateResponse) Reset() {
 	*x = GetTickListStateResponse{}
-	mi := &file_sickrock_proto_msgTypes[290]
+	mi := &file_sickrock_proto_msgTypes[292]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16145,7 +16243,7 @@ func (x *GetTickListStateResponse) String() string {
 func (*GetTickListStateResponse) ProtoMessage() {}
 
 func (x *GetTickListStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[290]
+	mi := &file_sickrock_proto_msgTypes[292]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16158,7 +16256,7 @@ func (x *GetTickListStateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetTickListStateResponse.ProtoReflect.Descriptor instead.
 func (*GetTickListStateResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{290}
+	return file_sickrock_proto_rawDescGZIP(), []int{292}
 }
 
 func (x *GetTickListStateResponse) GetCompletedByItemId() map[string]bool {
@@ -16179,7 +16277,7 @@ type SetTickListCompletionRequest struct {
 
 func (x *SetTickListCompletionRequest) Reset() {
 	*x = SetTickListCompletionRequest{}
-	mi := &file_sickrock_proto_msgTypes[291]
+	mi := &file_sickrock_proto_msgTypes[293]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16191,7 +16289,7 @@ func (x *SetTickListCompletionRequest) String() string {
 func (*SetTickListCompletionRequest) ProtoMessage() {}
 
 func (x *SetTickListCompletionRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[291]
+	mi := &file_sickrock_proto_msgTypes[293]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16204,7 +16302,7 @@ func (x *SetTickListCompletionRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTickListCompletionRequest.ProtoReflect.Descriptor instead.
 func (*SetTickListCompletionRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{291}
+	return file_sickrock_proto_rawDescGZIP(), []int{293}
 }
 
 func (x *SetTickListCompletionRequest) GetTcName() string {
@@ -16236,7 +16334,7 @@ type SetTickListCompletionResponse struct {
 
 func (x *SetTickListCompletionResponse) Reset() {
 	*x = SetTickListCompletionResponse{}
-	mi := &file_sickrock_proto_msgTypes[292]
+	mi := &file_sickrock_proto_msgTypes[294]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16248,7 +16346,7 @@ func (x *SetTickListCompletionResponse) String() string {
 func (*SetTickListCompletionResponse) ProtoMessage() {}
 
 func (x *SetTickListCompletionResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[292]
+	mi := &file_sickrock_proto_msgTypes[294]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16261,7 +16359,7 @@ func (x *SetTickListCompletionResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SetTickListCompletionResponse.ProtoReflect.Descriptor instead.
 func (*SetTickListCompletionResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{292}
+	return file_sickrock_proto_rawDescGZIP(), []int{294}
 }
 
 type ClearTickListStateRequest struct {
@@ -16273,7 +16371,7 @@ type ClearTickListStateRequest struct {
 
 func (x *ClearTickListStateRequest) Reset() {
 	*x = ClearTickListStateRequest{}
-	mi := &file_sickrock_proto_msgTypes[293]
+	mi := &file_sickrock_proto_msgTypes[295]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16285,7 +16383,7 @@ func (x *ClearTickListStateRequest) String() string {
 func (*ClearTickListStateRequest) ProtoMessage() {}
 
 func (x *ClearTickListStateRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[293]
+	mi := &file_sickrock_proto_msgTypes[295]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16298,7 +16396,7 @@ func (x *ClearTickListStateRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearTickListStateRequest.ProtoReflect.Descriptor instead.
 func (*ClearTickListStateRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{293}
+	return file_sickrock_proto_rawDescGZIP(), []int{295}
 }
 
 func (x *ClearTickListStateRequest) GetTcName() string {
@@ -16316,7 +16414,7 @@ type ClearTickListStateResponse struct {
 
 func (x *ClearTickListStateResponse) Reset() {
 	*x = ClearTickListStateResponse{}
-	mi := &file_sickrock_proto_msgTypes[294]
+	mi := &file_sickrock_proto_msgTypes[296]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16328,7 +16426,7 @@ func (x *ClearTickListStateResponse) String() string {
 func (*ClearTickListStateResponse) ProtoMessage() {}
 
 func (x *ClearTickListStateResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[294]
+	mi := &file_sickrock_proto_msgTypes[296]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16341,7 +16439,7 @@ func (x *ClearTickListStateResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ClearTickListStateResponse.ProtoReflect.Descriptor instead.
 func (*ClearTickListStateResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{294}
+	return file_sickrock_proto_rawDescGZIP(), []int{296}
 }
 
 // Rollup is a configured rollup (system table table_rollups): the detail rows owned by a set of
@@ -16360,7 +16458,7 @@ type Rollup struct {
 
 func (x *Rollup) Reset() {
 	*x = Rollup{}
-	mi := &file_sickrock_proto_msgTypes[295]
+	mi := &file_sickrock_proto_msgTypes[297]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16372,7 +16470,7 @@ func (x *Rollup) String() string {
 func (*Rollup) ProtoMessage() {}
 
 func (x *Rollup) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[295]
+	mi := &file_sickrock_proto_msgTypes[297]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16385,7 +16483,7 @@ func (x *Rollup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use Rollup.ProtoReflect.Descriptor instead.
 func (*Rollup) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{295}
+	return file_sickrock_proto_rawDescGZIP(), []int{297}
 }
 
 func (x *Rollup) GetId() int64 {
@@ -16433,7 +16531,7 @@ type ListRollupsRequest struct {
 
 func (x *ListRollupsRequest) Reset() {
 	*x = ListRollupsRequest{}
-	mi := &file_sickrock_proto_msgTypes[296]
+	mi := &file_sickrock_proto_msgTypes[298]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16445,7 +16543,7 @@ func (x *ListRollupsRequest) String() string {
 func (*ListRollupsRequest) ProtoMessage() {}
 
 func (x *ListRollupsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[296]
+	mi := &file_sickrock_proto_msgTypes[298]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16458,7 +16556,7 @@ func (x *ListRollupsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRollupsRequest.ProtoReflect.Descriptor instead.
 func (*ListRollupsRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{296}
+	return file_sickrock_proto_rawDescGZIP(), []int{298}
 }
 
 func (x *ListRollupsRequest) GetSourceTable() string {
@@ -16477,7 +16575,7 @@ type ListRollupsResponse struct {
 
 func (x *ListRollupsResponse) Reset() {
 	*x = ListRollupsResponse{}
-	mi := &file_sickrock_proto_msgTypes[297]
+	mi := &file_sickrock_proto_msgTypes[299]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16489,7 +16587,7 @@ func (x *ListRollupsResponse) String() string {
 func (*ListRollupsResponse) ProtoMessage() {}
 
 func (x *ListRollupsResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[297]
+	mi := &file_sickrock_proto_msgTypes[299]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16502,7 +16600,7 @@ func (x *ListRollupsResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListRollupsResponse.ProtoReflect.Descriptor instead.
 func (*ListRollupsResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{297}
+	return file_sickrock_proto_rawDescGZIP(), []int{299}
 }
 
 func (x *ListRollupsResponse) GetRollups() []*Rollup {
@@ -16534,7 +16632,7 @@ type RunRollupRequest struct {
 
 func (x *RunRollupRequest) Reset() {
 	*x = RunRollupRequest{}
-	mi := &file_sickrock_proto_msgTypes[298]
+	mi := &file_sickrock_proto_msgTypes[300]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16546,7 +16644,7 @@ func (x *RunRollupRequest) String() string {
 func (*RunRollupRequest) ProtoMessage() {}
 
 func (x *RunRollupRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[298]
+	mi := &file_sickrock_proto_msgTypes[300]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16559,7 +16657,7 @@ func (x *RunRollupRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunRollupRequest.ProtoReflect.Descriptor instead.
 func (*RunRollupRequest) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{298}
+	return file_sickrock_proto_rawDescGZIP(), []int{300}
 }
 
 func (x *RunRollupRequest) GetRollupId() int64 {
@@ -16626,7 +16724,7 @@ type RunRollupResponse struct {
 
 func (x *RunRollupResponse) Reset() {
 	*x = RunRollupResponse{}
-	mi := &file_sickrock_proto_msgTypes[299]
+	mi := &file_sickrock_proto_msgTypes[301]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -16638,7 +16736,7 @@ func (x *RunRollupResponse) String() string {
 func (*RunRollupResponse) ProtoMessage() {}
 
 func (x *RunRollupResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_sickrock_proto_msgTypes[299]
+	mi := &file_sickrock_proto_msgTypes[301]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -16651,7 +16749,7 @@ func (x *RunRollupResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use RunRollupResponse.ProtoReflect.Descriptor instead.
 func (*RunRollupResponse) Descriptor() ([]byte, []int) {
-	return file_sickrock_proto_rawDescGZIP(), []int{299}
+	return file_sickrock_proto_rawDescGZIP(), []int{301}
 }
 
 func (x *RunRollupResponse) GetTargetTable() string {
@@ -17579,16 +17677,21 @@ const file_sickrock_proto_rawDesc = "" +
 	"\x15RecordUIUsageResponse\x12\x1a\n" +
 	"\baccepted\x18\x01 \x01(\x05R\baccepted\x12)\n" +
 	"\x10tracking_enabled\x18\x02 \x01(\bR\x0ftrackingEnabled\"\x1b\n" +
-	"\x19GetUIUsageSettingsRequest\"\x83\x01\n" +
+	"\x19GetUIUsageSettingsRequest\"\xb9\x01\n" +
 	"\x1aGetUIUsageSettingsResponse\x12)\n" +
 	"\x10tracking_enabled\x18\x01 \x01(\bR\x0ftrackingEnabled\x12\x1d\n" +
 	"\n" +
 	"line_count\x18\x02 \x01(\x05R\tlineCount\x12\x1b\n" +
-	"\tmax_lines\x18\x03 \x01(\x05R\bmaxLines\"5\n" +
+	"\tmax_lines\x18\x03 \x01(\x05R\bmaxLines\x124\n" +
+	"\x16bundle_sharing_enabled\x18\x04 \x01(\bR\x14bundleSharingEnabled\"5\n" +
 	"\x19SetUIUsageTrackingRequest\x12\x18\n" +
 	"\aenabled\x18\x01 \x01(\bR\aenabled\"G\n" +
 	"\x1aSetUIUsageTrackingResponse\x12)\n" +
-	"\x10tracking_enabled\x18\x01 \x01(\bR\x0ftrackingEnabled\"\x18\n" +
+	"\x10tracking_enabled\x18\x01 \x01(\bR\x0ftrackingEnabled\":\n" +
+	"\x1eSetUIUsageBundleSharingRequest\x12\x18\n" +
+	"\aenabled\x18\x01 \x01(\bR\aenabled\"W\n" +
+	"\x1fSetUIUsageBundleSharingResponse\x124\n" +
+	"\x16bundle_sharing_enabled\x18\x01 \x01(\bR\x14bundleSharingEnabled\"\x18\n" +
 	"\x16ClearUIUsageLogRequest\"\x19\n" +
 	"\x17ClearUIUsageLogResponse\"\x16\n" +
 	"\x14GetHomeLayoutRequest\"8\n" +
@@ -17874,7 +17977,7 @@ const file_sickrock_proto_rawDesc = "" +
 	"sourceRows\x12\x1f\n" +
 	"\vdetail_rows\x18\x04 \x01(\x03R\n" +
 	"detailRows\x12\x18\n" +
-	"\askipped\x18\x05 \x03(\tR\askipped2\xc8\\\n" +
+	"\askipped\x18\x05 \x03(\tR\askipped2\xb8]\n" +
 	"\bSickRock\x125\n" +
 	"\x04Init\x12\x15.sickrock.InitRequest\x1a\x16.sickrock.InitResponse\x125\n" +
 	"\x04Ping\x12\x15.sickrock.PingRequest\x1a\x16.sickrock.PingResponse\x128\n" +
@@ -17981,7 +18084,8 @@ const file_sickrock_proto_rawDesc = "" +
 	"GetAPIKeys\x12\x1b.sickrock.GetAPIKeysRequest\x1a\x1c.sickrock.GetAPIKeysResponse\x12M\n" +
 	"\fUpdateAPIKey\x12\x1d.sickrock.UpdateAPIKeyRequest\x1a\x1e.sickrock.UpdateAPIKeyResponse\x12_\n" +
 	"\x12GetUIUsageSettings\x12#.sickrock.GetUIUsageSettingsRequest\x1a$.sickrock.GetUIUsageSettingsResponse\x12_\n" +
-	"\x12SetUIUsageTracking\x12#.sickrock.SetUIUsageTrackingRequest\x1a$.sickrock.SetUIUsageTrackingResponse\x12P\n" +
+	"\x12SetUIUsageTracking\x12#.sickrock.SetUIUsageTrackingRequest\x1a$.sickrock.SetUIUsageTrackingResponse\x12n\n" +
+	"\x17SetUIUsageBundleSharing\x12(.sickrock.SetUIUsageBundleSharingRequest\x1a).sickrock.SetUIUsageBundleSharingResponse\x12P\n" +
 	"\rRecordUIUsage\x12\x1e.sickrock.RecordUIUsageRequest\x1a\x1f.sickrock.RecordUIUsageResponse\x12V\n" +
 	"\x0fClearUIUsageLog\x12 .sickrock.ClearUIUsageLogRequest\x1a!.sickrock.ClearUIUsageLogResponse\x12M\n" +
 	"\fDeleteAPIKey\x12\x1d.sickrock.DeleteAPIKeyRequest\x1a\x1e.sickrock.DeleteAPIKeyResponse\x12Y\n" +
@@ -18020,7 +18124,7 @@ func file_sickrock_proto_rawDescGZIP() []byte {
 	return file_sickrock_proto_rawDescData
 }
 
-var file_sickrock_proto_msgTypes = make([]protoimpl.MessageInfo, 309)
+var file_sickrock_proto_msgTypes = make([]protoimpl.MessageInfo, 311)
 var file_sickrock_proto_goTypes = []any{
 	(*PingRequest)(nil),                                // 0: sickrock.PingRequest
 	(*PingResponse)(nil),                               // 1: sickrock.PingResponse
@@ -18253,84 +18357,86 @@ var file_sickrock_proto_goTypes = []any{
 	(*GetUIUsageSettingsResponse)(nil),                 // 228: sickrock.GetUIUsageSettingsResponse
 	(*SetUIUsageTrackingRequest)(nil),                  // 229: sickrock.SetUIUsageTrackingRequest
 	(*SetUIUsageTrackingResponse)(nil),                 // 230: sickrock.SetUIUsageTrackingResponse
-	(*ClearUIUsageLogRequest)(nil),                     // 231: sickrock.ClearUIUsageLogRequest
-	(*ClearUIUsageLogResponse)(nil),                    // 232: sickrock.ClearUIUsageLogResponse
-	(*GetHomeLayoutRequest)(nil),                       // 233: sickrock.GetHomeLayoutRequest
-	(*GetHomeLayoutResponse)(nil),                      // 234: sickrock.GetHomeLayoutResponse
-	(*SetHomeLayoutRequest)(nil),                       // 235: sickrock.SetHomeLayoutRequest
-	(*SetHomeLayoutResponse)(nil),                      // 236: sickrock.SetHomeLayoutResponse
-	(*SetDisplayNameRequest)(nil),                      // 237: sickrock.SetDisplayNameRequest
-	(*SetDisplayNameResponse)(nil),                     // 238: sickrock.SetDisplayNameResponse
-	(*CreateAPIKeyRequest)(nil),                        // 239: sickrock.CreateAPIKeyRequest
-	(*CreateAPIKeyResponse)(nil),                       // 240: sickrock.CreateAPIKeyResponse
-	(*GetAPIKeysRequest)(nil),                          // 241: sickrock.GetAPIKeysRequest
-	(*GetAPIKeysResponse)(nil),                         // 242: sickrock.GetAPIKeysResponse
-	(*UpdateAPIKeyRequest)(nil),                        // 243: sickrock.UpdateAPIKeyRequest
-	(*UpdateAPIKeyResponse)(nil),                       // 244: sickrock.UpdateAPIKeyResponse
-	(*DeleteAPIKeyRequest)(nil),                        // 245: sickrock.DeleteAPIKeyRequest
-	(*DeleteAPIKeyResponse)(nil),                       // 246: sickrock.DeleteAPIKeyResponse
-	(*DeactivateAPIKeyRequest)(nil),                    // 247: sickrock.DeactivateAPIKeyRequest
-	(*DeactivateAPIKeyResponse)(nil),                   // 248: sickrock.DeactivateAPIKeyResponse
-	(*APIKey)(nil),                                     // 249: sickrock.APIKey
-	(*APIKeyScope)(nil),                                // 250: sickrock.APIKeyScope
-	(*APIKeyResource)(nil),                             // 251: sickrock.APIKeyResource
-	(*APIKeyResourceOption)(nil),                       // 252: sickrock.APIKeyResourceOption
-	(*ConditionalFormattingRule)(nil),                  // 253: sickrock.ConditionalFormattingRule
-	(*GetConditionalFormattingRulesRequest)(nil),       // 254: sickrock.GetConditionalFormattingRulesRequest
-	(*GetConditionalFormattingRulesResponse)(nil),      // 255: sickrock.GetConditionalFormattingRulesResponse
-	(*CreateConditionalFormattingRuleRequest)(nil),     // 256: sickrock.CreateConditionalFormattingRuleRequest
-	(*CreateConditionalFormattingRuleResponse)(nil),    // 257: sickrock.CreateConditionalFormattingRuleResponse
-	(*DeleteConditionalFormattingRuleRequest)(nil),     // 258: sickrock.DeleteConditionalFormattingRuleRequest
-	(*DeleteConditionalFormattingRuleResponse)(nil),    // 259: sickrock.DeleteConditionalFormattingRuleResponse
-	(*UpdateConditionalFormattingRuleRequest)(nil),     // 260: sickrock.UpdateConditionalFormattingRuleRequest
-	(*UpdateConditionalFormattingRuleResponse)(nil),    // 261: sickrock.UpdateConditionalFormattingRuleResponse
-	(*NotificationEvent)(nil),                          // 262: sickrock.NotificationEvent
-	(*UserNotificationChannel)(nil),                    // 263: sickrock.UserNotificationChannel
-	(*UserNotificationSubscription)(nil),               // 264: sickrock.UserNotificationSubscription
-	(*GetNotificationEventsRequest)(nil),               // 265: sickrock.GetNotificationEventsRequest
-	(*GetNotificationEventsResponse)(nil),              // 266: sickrock.GetNotificationEventsResponse
-	(*GetUserNotificationChannelsRequest)(nil),         // 267: sickrock.GetUserNotificationChannelsRequest
-	(*GetUserNotificationChannelsResponse)(nil),        // 268: sickrock.GetUserNotificationChannelsResponse
-	(*CreateUserNotificationChannelRequest)(nil),       // 269: sickrock.CreateUserNotificationChannelRequest
-	(*CreateUserNotificationChannelResponse)(nil),      // 270: sickrock.CreateUserNotificationChannelResponse
-	(*UpdateUserNotificationChannelRequest)(nil),       // 271: sickrock.UpdateUserNotificationChannelRequest
-	(*UpdateUserNotificationChannelResponse)(nil),      // 272: sickrock.UpdateUserNotificationChannelResponse
-	(*DeleteUserNotificationChannelRequest)(nil),       // 273: sickrock.DeleteUserNotificationChannelRequest
-	(*DeleteUserNotificationChannelResponse)(nil),      // 274: sickrock.DeleteUserNotificationChannelResponse
-	(*SendTestNotificationRequest)(nil),                // 275: sickrock.SendTestNotificationRequest
-	(*SendTestNotificationResponse)(nil),               // 276: sickrock.SendTestNotificationResponse
-	(*GetUserNotificationSubscriptionsRequest)(nil),    // 277: sickrock.GetUserNotificationSubscriptionsRequest
-	(*GetUserNotificationSubscriptionsResponse)(nil),   // 278: sickrock.GetUserNotificationSubscriptionsResponse
-	(*CreateUserNotificationSubscriptionRequest)(nil),  // 279: sickrock.CreateUserNotificationSubscriptionRequest
-	(*CreateUserNotificationSubscriptionResponse)(nil), // 280: sickrock.CreateUserNotificationSubscriptionResponse
-	(*DeleteUserNotificationSubscriptionRequest)(nil),  // 281: sickrock.DeleteUserNotificationSubscriptionRequest
-	(*DeleteUserNotificationSubscriptionResponse)(nil), // 282: sickrock.DeleteUserNotificationSubscriptionResponse
-	(*ListNotifiableUsersRequest)(nil),                 // 283: sickrock.ListNotifiableUsersRequest
-	(*NotifiableUser)(nil),                             // 284: sickrock.NotifiableUser
-	(*ListNotifiableUsersResponse)(nil),                // 285: sickrock.ListNotifiableUsersResponse
-	(*NotifyUsersRequest)(nil),                         // 286: sickrock.NotifyUsersRequest
-	(*NotifyUserResult)(nil),                           // 287: sickrock.NotifyUserResult
-	(*NotifyUsersResponse)(nil),                        // 288: sickrock.NotifyUsersResponse
-	(*GetTickListStateRequest)(nil),                    // 289: sickrock.GetTickListStateRequest
-	(*GetTickListStateResponse)(nil),                   // 290: sickrock.GetTickListStateResponse
-	(*SetTickListCompletionRequest)(nil),               // 291: sickrock.SetTickListCompletionRequest
-	(*SetTickListCompletionResponse)(nil),              // 292: sickrock.SetTickListCompletionResponse
-	(*ClearTickListStateRequest)(nil),                  // 293: sickrock.ClearTickListStateRequest
-	(*ClearTickListStateResponse)(nil),                 // 294: sickrock.ClearTickListStateResponse
-	(*Rollup)(nil),                                     // 295: sickrock.Rollup
-	(*ListRollupsRequest)(nil),                         // 296: sickrock.ListRollupsRequest
-	(*ListRollupsResponse)(nil),                        // 297: sickrock.ListRollupsResponse
-	(*RunRollupRequest)(nil),                           // 298: sickrock.RunRollupRequest
-	(*RunRollupResponse)(nil),                          // 299: sickrock.RunRollupResponse
-	nil,                                                // 300: sickrock.Item.AdditionalFieldsEntry
-	nil,                                                // 301: sickrock.ListItemsRequest.WhereEntry
-	nil,                                                // 302: sickrock.CreateItemRequest.AdditionalFieldsEntry
-	nil,                                                // 303: sickrock.AddItemQuantityRequest.MatchEntry
-	nil,                                                // 304: sickrock.AddItemQuantityRequest.FieldsEntry
-	nil,                                                // 305: sickrock.EditItemRequest.AdditionalFieldsEntry
-	nil,                                                // 306: sickrock.RowAction.QueryEntry
-	nil,                                                // 307: sickrock.GetTickListStateResponse.CompletedByItemIdEntry
-	nil,                                                // 308: sickrock.RunRollupRequest.WhereEntry
+	(*SetUIUsageBundleSharingRequest)(nil),             // 231: sickrock.SetUIUsageBundleSharingRequest
+	(*SetUIUsageBundleSharingResponse)(nil),            // 232: sickrock.SetUIUsageBundleSharingResponse
+	(*ClearUIUsageLogRequest)(nil),                     // 233: sickrock.ClearUIUsageLogRequest
+	(*ClearUIUsageLogResponse)(nil),                    // 234: sickrock.ClearUIUsageLogResponse
+	(*GetHomeLayoutRequest)(nil),                       // 235: sickrock.GetHomeLayoutRequest
+	(*GetHomeLayoutResponse)(nil),                      // 236: sickrock.GetHomeLayoutResponse
+	(*SetHomeLayoutRequest)(nil),                       // 237: sickrock.SetHomeLayoutRequest
+	(*SetHomeLayoutResponse)(nil),                      // 238: sickrock.SetHomeLayoutResponse
+	(*SetDisplayNameRequest)(nil),                      // 239: sickrock.SetDisplayNameRequest
+	(*SetDisplayNameResponse)(nil),                     // 240: sickrock.SetDisplayNameResponse
+	(*CreateAPIKeyRequest)(nil),                        // 241: sickrock.CreateAPIKeyRequest
+	(*CreateAPIKeyResponse)(nil),                       // 242: sickrock.CreateAPIKeyResponse
+	(*GetAPIKeysRequest)(nil),                          // 243: sickrock.GetAPIKeysRequest
+	(*GetAPIKeysResponse)(nil),                         // 244: sickrock.GetAPIKeysResponse
+	(*UpdateAPIKeyRequest)(nil),                        // 245: sickrock.UpdateAPIKeyRequest
+	(*UpdateAPIKeyResponse)(nil),                       // 246: sickrock.UpdateAPIKeyResponse
+	(*DeleteAPIKeyRequest)(nil),                        // 247: sickrock.DeleteAPIKeyRequest
+	(*DeleteAPIKeyResponse)(nil),                       // 248: sickrock.DeleteAPIKeyResponse
+	(*DeactivateAPIKeyRequest)(nil),                    // 249: sickrock.DeactivateAPIKeyRequest
+	(*DeactivateAPIKeyResponse)(nil),                   // 250: sickrock.DeactivateAPIKeyResponse
+	(*APIKey)(nil),                                     // 251: sickrock.APIKey
+	(*APIKeyScope)(nil),                                // 252: sickrock.APIKeyScope
+	(*APIKeyResource)(nil),                             // 253: sickrock.APIKeyResource
+	(*APIKeyResourceOption)(nil),                       // 254: sickrock.APIKeyResourceOption
+	(*ConditionalFormattingRule)(nil),                  // 255: sickrock.ConditionalFormattingRule
+	(*GetConditionalFormattingRulesRequest)(nil),       // 256: sickrock.GetConditionalFormattingRulesRequest
+	(*GetConditionalFormattingRulesResponse)(nil),      // 257: sickrock.GetConditionalFormattingRulesResponse
+	(*CreateConditionalFormattingRuleRequest)(nil),     // 258: sickrock.CreateConditionalFormattingRuleRequest
+	(*CreateConditionalFormattingRuleResponse)(nil),    // 259: sickrock.CreateConditionalFormattingRuleResponse
+	(*DeleteConditionalFormattingRuleRequest)(nil),     // 260: sickrock.DeleteConditionalFormattingRuleRequest
+	(*DeleteConditionalFormattingRuleResponse)(nil),    // 261: sickrock.DeleteConditionalFormattingRuleResponse
+	(*UpdateConditionalFormattingRuleRequest)(nil),     // 262: sickrock.UpdateConditionalFormattingRuleRequest
+	(*UpdateConditionalFormattingRuleResponse)(nil),    // 263: sickrock.UpdateConditionalFormattingRuleResponse
+	(*NotificationEvent)(nil),                          // 264: sickrock.NotificationEvent
+	(*UserNotificationChannel)(nil),                    // 265: sickrock.UserNotificationChannel
+	(*UserNotificationSubscription)(nil),               // 266: sickrock.UserNotificationSubscription
+	(*GetNotificationEventsRequest)(nil),               // 267: sickrock.GetNotificationEventsRequest
+	(*GetNotificationEventsResponse)(nil),              // 268: sickrock.GetNotificationEventsResponse
+	(*GetUserNotificationChannelsRequest)(nil),         // 269: sickrock.GetUserNotificationChannelsRequest
+	(*GetUserNotificationChannelsResponse)(nil),        // 270: sickrock.GetUserNotificationChannelsResponse
+	(*CreateUserNotificationChannelRequest)(nil),       // 271: sickrock.CreateUserNotificationChannelRequest
+	(*CreateUserNotificationChannelResponse)(nil),      // 272: sickrock.CreateUserNotificationChannelResponse
+	(*UpdateUserNotificationChannelRequest)(nil),       // 273: sickrock.UpdateUserNotificationChannelRequest
+	(*UpdateUserNotificationChannelResponse)(nil),      // 274: sickrock.UpdateUserNotificationChannelResponse
+	(*DeleteUserNotificationChannelRequest)(nil),       // 275: sickrock.DeleteUserNotificationChannelRequest
+	(*DeleteUserNotificationChannelResponse)(nil),      // 276: sickrock.DeleteUserNotificationChannelResponse
+	(*SendTestNotificationRequest)(nil),                // 277: sickrock.SendTestNotificationRequest
+	(*SendTestNotificationResponse)(nil),               // 278: sickrock.SendTestNotificationResponse
+	(*GetUserNotificationSubscriptionsRequest)(nil),    // 279: sickrock.GetUserNotificationSubscriptionsRequest
+	(*GetUserNotificationSubscriptionsResponse)(nil),   // 280: sickrock.GetUserNotificationSubscriptionsResponse
+	(*CreateUserNotificationSubscriptionRequest)(nil),  // 281: sickrock.CreateUserNotificationSubscriptionRequest
+	(*CreateUserNotificationSubscriptionResponse)(nil), // 282: sickrock.CreateUserNotificationSubscriptionResponse
+	(*DeleteUserNotificationSubscriptionRequest)(nil),  // 283: sickrock.DeleteUserNotificationSubscriptionRequest
+	(*DeleteUserNotificationSubscriptionResponse)(nil), // 284: sickrock.DeleteUserNotificationSubscriptionResponse
+	(*ListNotifiableUsersRequest)(nil),                 // 285: sickrock.ListNotifiableUsersRequest
+	(*NotifiableUser)(nil),                             // 286: sickrock.NotifiableUser
+	(*ListNotifiableUsersResponse)(nil),                // 287: sickrock.ListNotifiableUsersResponse
+	(*NotifyUsersRequest)(nil),                         // 288: sickrock.NotifyUsersRequest
+	(*NotifyUserResult)(nil),                           // 289: sickrock.NotifyUserResult
+	(*NotifyUsersResponse)(nil),                        // 290: sickrock.NotifyUsersResponse
+	(*GetTickListStateRequest)(nil),                    // 291: sickrock.GetTickListStateRequest
+	(*GetTickListStateResponse)(nil),                   // 292: sickrock.GetTickListStateResponse
+	(*SetTickListCompletionRequest)(nil),               // 293: sickrock.SetTickListCompletionRequest
+	(*SetTickListCompletionResponse)(nil),              // 294: sickrock.SetTickListCompletionResponse
+	(*ClearTickListStateRequest)(nil),                  // 295: sickrock.ClearTickListStateRequest
+	(*ClearTickListStateResponse)(nil),                 // 296: sickrock.ClearTickListStateResponse
+	(*Rollup)(nil),                                     // 297: sickrock.Rollup
+	(*ListRollupsRequest)(nil),                         // 298: sickrock.ListRollupsRequest
+	(*ListRollupsResponse)(nil),                        // 299: sickrock.ListRollupsResponse
+	(*RunRollupRequest)(nil),                           // 300: sickrock.RunRollupRequest
+	(*RunRollupResponse)(nil),                          // 301: sickrock.RunRollupResponse
+	nil,                                                // 302: sickrock.Item.AdditionalFieldsEntry
+	nil,                                                // 303: sickrock.ListItemsRequest.WhereEntry
+	nil,                                                // 304: sickrock.CreateItemRequest.AdditionalFieldsEntry
+	nil,                                                // 305: sickrock.AddItemQuantityRequest.MatchEntry
+	nil,                                                // 306: sickrock.AddItemQuantityRequest.FieldsEntry
+	nil,                                                // 307: sickrock.EditItemRequest.AdditionalFieldsEntry
+	nil,                                                // 308: sickrock.RowAction.QueryEntry
+	nil,                                                // 309: sickrock.GetTickListStateResponse.CompletedByItemIdEntry
+	nil,                                                // 310: sickrock.RunRollupRequest.WhereEntry
 }
 var file_sickrock_proto_depIdxs = []int32{
 	3,   // 0: sickrock.GetNavigationLinksResponse.links:type_name -> sickrock.NavigationLink
@@ -18353,17 +18459,17 @@ var file_sickrock_proto_depIdxs = []int32{
 	29,  // 17: sickrock.SaveRssCalendarFeedResponse.feed:type_name -> sickrock.RssCalendarFeed
 	29,  // 18: sickrock.RefreshRssCalendarFeedResponse.feed:type_name -> sickrock.RssCalendarFeed
 	28,  // 19: sickrock.PreviewRssCalendarFeedResponse.sample_values:type_name -> sickrock.RssFieldMapping
-	300, // 20: sickrock.Item.additional_fields:type_name -> sickrock.Item.AdditionalFieldsEntry
-	301, // 21: sickrock.ListItemsRequest.where:type_name -> sickrock.ListItemsRequest.WhereEntry
+	302, // 20: sickrock.Item.additional_fields:type_name -> sickrock.Item.AdditionalFieldsEntry
+	303, // 21: sickrock.ListItemsRequest.where:type_name -> sickrock.ListItemsRequest.WhereEntry
 	42,  // 22: sickrock.ListItemsResponse.items:type_name -> sickrock.Item
-	302, // 23: sickrock.CreateItemRequest.additional_fields:type_name -> sickrock.CreateItemRequest.AdditionalFieldsEntry
+	304, // 23: sickrock.CreateItemRequest.additional_fields:type_name -> sickrock.CreateItemRequest.AdditionalFieldsEntry
 	42,  // 24: sickrock.CreateItemResponse.item:type_name -> sickrock.Item
-	303, // 25: sickrock.AddItemQuantityRequest.match:type_name -> sickrock.AddItemQuantityRequest.MatchEntry
-	304, // 26: sickrock.AddItemQuantityRequest.fields:type_name -> sickrock.AddItemQuantityRequest.FieldsEntry
+	305, // 25: sickrock.AddItemQuantityRequest.match:type_name -> sickrock.AddItemQuantityRequest.MatchEntry
+	306, // 26: sickrock.AddItemQuantityRequest.fields:type_name -> sickrock.AddItemQuantityRequest.FieldsEntry
 	42,  // 27: sickrock.AddItemQuantityResponse.item:type_name -> sickrock.Item
 	49,  // 28: sickrock.UploadImageResponse.image:type_name -> sickrock.ImageInfo
 	42,  // 29: sickrock.GetItemResponse.item:type_name -> sickrock.Item
-	305, // 30: sickrock.EditItemRequest.additional_fields:type_name -> sickrock.EditItemRequest.AdditionalFieldsEntry
+	307, // 30: sickrock.EditItemRequest.additional_fields:type_name -> sickrock.EditItemRequest.AdditionalFieldsEntry
 	42,  // 31: sickrock.EditItemResponse.item:type_name -> sickrock.Item
 	60,  // 32: sickrock.ItemPageLayout.blocks:type_name -> sickrock.PageLayoutBlock
 	62,  // 33: sickrock.ItemFieldGroups.groups:type_name -> sickrock.ItemFieldGroup
@@ -18376,7 +18482,7 @@ var file_sickrock_proto_depIdxs = []int32{
 	67,  // 40: sickrock.GetTableStructureResponse.column_display_settings:type_name -> sickrock.ColumnDisplaySettingInput
 	76,  // 41: sickrock.GetTableStructureResponse.row_actions:type_name -> sickrock.RowAction
 	75,  // 42: sickrock.GetTableStructureResponse.bulk_entry:type_name -> sickrock.BulkEntryConfig
-	306, // 43: sickrock.RowAction.query:type_name -> sickrock.RowAction.QueryEntry
+	308, // 43: sickrock.RowAction.query:type_name -> sickrock.RowAction.QueryEntry
 	60,  // 44: sickrock.SetItemPageLayoutRequest.blocks:type_name -> sickrock.PageLayoutBlock
 	59,  // 45: sickrock.AddTableColumnRequest.field:type_name -> sickrock.Field
 	80,  // 46: sickrock.CreateTableViewRequest.columns:type_name -> sickrock.TableViewColumn
@@ -18414,25 +18520,25 @@ var file_sickrock_proto_depIdxs = []int32{
 	223, // 78: sickrock.CreateUserBookmarkResponse.bookmark:type_name -> sickrock.UserBookmark
 	17,  // 79: sickrock.UserBookmark.navigation_item:type_name -> sickrock.NavigationItem
 	224, // 80: sickrock.RecordUIUsageRequest.events:type_name -> sickrock.UIUsageEvent
-	250, // 81: sickrock.CreateAPIKeyRequest.scope:type_name -> sickrock.APIKeyScope
-	249, // 82: sickrock.GetAPIKeysResponse.api_keys:type_name -> sickrock.APIKey
-	252, // 83: sickrock.GetAPIKeysResponse.available_resources:type_name -> sickrock.APIKeyResourceOption
-	250, // 84: sickrock.UpdateAPIKeyRequest.scope:type_name -> sickrock.APIKeyScope
-	250, // 85: sickrock.APIKey.scope:type_name -> sickrock.APIKeyScope
-	251, // 86: sickrock.APIKeyScope.resources:type_name -> sickrock.APIKeyResource
-	253, // 87: sickrock.GetConditionalFormattingRulesResponse.rules:type_name -> sickrock.ConditionalFormattingRule
-	262, // 88: sickrock.UserNotificationSubscription.event:type_name -> sickrock.NotificationEvent
-	263, // 89: sickrock.UserNotificationSubscription.channel:type_name -> sickrock.UserNotificationChannel
-	262, // 90: sickrock.GetNotificationEventsResponse.events:type_name -> sickrock.NotificationEvent
-	263, // 91: sickrock.GetUserNotificationChannelsResponse.channels:type_name -> sickrock.UserNotificationChannel
-	263, // 92: sickrock.CreateUserNotificationChannelResponse.channel:type_name -> sickrock.UserNotificationChannel
-	264, // 93: sickrock.GetUserNotificationSubscriptionsResponse.subscriptions:type_name -> sickrock.UserNotificationSubscription
-	264, // 94: sickrock.CreateUserNotificationSubscriptionResponse.subscription:type_name -> sickrock.UserNotificationSubscription
-	284, // 95: sickrock.ListNotifiableUsersResponse.users:type_name -> sickrock.NotifiableUser
-	287, // 96: sickrock.NotifyUsersResponse.results:type_name -> sickrock.NotifyUserResult
-	307, // 97: sickrock.GetTickListStateResponse.completed_by_item_id:type_name -> sickrock.GetTickListStateResponse.CompletedByItemIdEntry
-	295, // 98: sickrock.ListRollupsResponse.rollups:type_name -> sickrock.Rollup
-	308, // 99: sickrock.RunRollupRequest.where:type_name -> sickrock.RunRollupRequest.WhereEntry
+	252, // 81: sickrock.CreateAPIKeyRequest.scope:type_name -> sickrock.APIKeyScope
+	251, // 82: sickrock.GetAPIKeysResponse.api_keys:type_name -> sickrock.APIKey
+	254, // 83: sickrock.GetAPIKeysResponse.available_resources:type_name -> sickrock.APIKeyResourceOption
+	252, // 84: sickrock.UpdateAPIKeyRequest.scope:type_name -> sickrock.APIKeyScope
+	252, // 85: sickrock.APIKey.scope:type_name -> sickrock.APIKeyScope
+	253, // 86: sickrock.APIKeyScope.resources:type_name -> sickrock.APIKeyResource
+	255, // 87: sickrock.GetConditionalFormattingRulesResponse.rules:type_name -> sickrock.ConditionalFormattingRule
+	264, // 88: sickrock.UserNotificationSubscription.event:type_name -> sickrock.NotificationEvent
+	265, // 89: sickrock.UserNotificationSubscription.channel:type_name -> sickrock.UserNotificationChannel
+	264, // 90: sickrock.GetNotificationEventsResponse.events:type_name -> sickrock.NotificationEvent
+	265, // 91: sickrock.GetUserNotificationChannelsResponse.channels:type_name -> sickrock.UserNotificationChannel
+	265, // 92: sickrock.CreateUserNotificationChannelResponse.channel:type_name -> sickrock.UserNotificationChannel
+	266, // 93: sickrock.GetUserNotificationSubscriptionsResponse.subscriptions:type_name -> sickrock.UserNotificationSubscription
+	266, // 94: sickrock.CreateUserNotificationSubscriptionResponse.subscription:type_name -> sickrock.UserNotificationSubscription
+	286, // 95: sickrock.ListNotifiableUsersResponse.users:type_name -> sickrock.NotifiableUser
+	289, // 96: sickrock.NotifyUsersResponse.results:type_name -> sickrock.NotifyUserResult
+	309, // 97: sickrock.GetTickListStateResponse.completed_by_item_id:type_name -> sickrock.GetTickListStateResponse.CompletedByItemIdEntry
+	297, // 98: sickrock.ListRollupsResponse.rollups:type_name -> sickrock.Rollup
+	310, // 99: sickrock.RunRollupRequest.where:type_name -> sickrock.RunRollupRequest.WhereEntry
 	134, // 100: sickrock.SickRock.Init:input_type -> sickrock.InitRequest
 	0,   // 101: sickrock.SickRock.Ping:input_type -> sickrock.PingRequest
 	137, // 102: sickrock.SickRock.Login:input_type -> sickrock.LoginRequest
@@ -18523,166 +18629,168 @@ var file_sickrock_proto_depIdxs = []int32{
 	132, // 187: sickrock.SickRock.CreateDashboardComponentRule:input_type -> sickrock.CreateDashboardComponentRuleRequest
 	215, // 188: sickrock.SickRock.GetSystemInfo:input_type -> sickrock.GetSystemInfoRequest
 	217, // 189: sickrock.SickRock.GetUserBookmarks:input_type -> sickrock.GetUserBookmarksRequest
-	233, // 190: sickrock.SickRock.GetHomeLayout:input_type -> sickrock.GetHomeLayoutRequest
-	235, // 191: sickrock.SickRock.SetHomeLayout:input_type -> sickrock.SetHomeLayoutRequest
-	237, // 192: sickrock.SickRock.SetDisplayName:input_type -> sickrock.SetDisplayNameRequest
+	235, // 190: sickrock.SickRock.GetHomeLayout:input_type -> sickrock.GetHomeLayoutRequest
+	237, // 191: sickrock.SickRock.SetHomeLayout:input_type -> sickrock.SetHomeLayoutRequest
+	239, // 192: sickrock.SickRock.SetDisplayName:input_type -> sickrock.SetDisplayNameRequest
 	219, // 193: sickrock.SickRock.CreateUserBookmark:input_type -> sickrock.CreateUserBookmarkRequest
 	221, // 194: sickrock.SickRock.DeleteUserBookmark:input_type -> sickrock.DeleteUserBookmarkRequest
-	239, // 195: sickrock.SickRock.CreateAPIKey:input_type -> sickrock.CreateAPIKeyRequest
-	241, // 196: sickrock.SickRock.GetAPIKeys:input_type -> sickrock.GetAPIKeysRequest
-	243, // 197: sickrock.SickRock.UpdateAPIKey:input_type -> sickrock.UpdateAPIKeyRequest
+	241, // 195: sickrock.SickRock.CreateAPIKey:input_type -> sickrock.CreateAPIKeyRequest
+	243, // 196: sickrock.SickRock.GetAPIKeys:input_type -> sickrock.GetAPIKeysRequest
+	245, // 197: sickrock.SickRock.UpdateAPIKey:input_type -> sickrock.UpdateAPIKeyRequest
 	227, // 198: sickrock.SickRock.GetUIUsageSettings:input_type -> sickrock.GetUIUsageSettingsRequest
 	229, // 199: sickrock.SickRock.SetUIUsageTracking:input_type -> sickrock.SetUIUsageTrackingRequest
-	225, // 200: sickrock.SickRock.RecordUIUsage:input_type -> sickrock.RecordUIUsageRequest
-	231, // 201: sickrock.SickRock.ClearUIUsageLog:input_type -> sickrock.ClearUIUsageLogRequest
-	245, // 202: sickrock.SickRock.DeleteAPIKey:input_type -> sickrock.DeleteAPIKeyRequest
-	247, // 203: sickrock.SickRock.DeactivateAPIKey:input_type -> sickrock.DeactivateAPIKeyRequest
-	254, // 204: sickrock.SickRock.GetConditionalFormattingRules:input_type -> sickrock.GetConditionalFormattingRulesRequest
-	256, // 205: sickrock.SickRock.CreateConditionalFormattingRule:input_type -> sickrock.CreateConditionalFormattingRuleRequest
-	260, // 206: sickrock.SickRock.UpdateConditionalFormattingRule:input_type -> sickrock.UpdateConditionalFormattingRuleRequest
-	258, // 207: sickrock.SickRock.DeleteConditionalFormattingRule:input_type -> sickrock.DeleteConditionalFormattingRuleRequest
-	265, // 208: sickrock.SickRock.GetNotificationEvents:input_type -> sickrock.GetNotificationEventsRequest
-	267, // 209: sickrock.SickRock.GetUserNotificationChannels:input_type -> sickrock.GetUserNotificationChannelsRequest
-	269, // 210: sickrock.SickRock.CreateUserNotificationChannel:input_type -> sickrock.CreateUserNotificationChannelRequest
-	271, // 211: sickrock.SickRock.UpdateUserNotificationChannel:input_type -> sickrock.UpdateUserNotificationChannelRequest
-	273, // 212: sickrock.SickRock.DeleteUserNotificationChannel:input_type -> sickrock.DeleteUserNotificationChannelRequest
-	275, // 213: sickrock.SickRock.SendTestNotification:input_type -> sickrock.SendTestNotificationRequest
-	277, // 214: sickrock.SickRock.GetUserNotificationSubscriptions:input_type -> sickrock.GetUserNotificationSubscriptionsRequest
-	279, // 215: sickrock.SickRock.CreateUserNotificationSubscription:input_type -> sickrock.CreateUserNotificationSubscriptionRequest
-	281, // 216: sickrock.SickRock.DeleteUserNotificationSubscription:input_type -> sickrock.DeleteUserNotificationSubscriptionRequest
-	283, // 217: sickrock.SickRock.ListNotifiableUsers:input_type -> sickrock.ListNotifiableUsersRequest
-	286, // 218: sickrock.SickRock.NotifyUsers:input_type -> sickrock.NotifyUsersRequest
-	289, // 219: sickrock.SickRock.GetTickListState:input_type -> sickrock.GetTickListStateRequest
-	291, // 220: sickrock.SickRock.SetTickListCompletion:input_type -> sickrock.SetTickListCompletionRequest
-	293, // 221: sickrock.SickRock.ClearTickListState:input_type -> sickrock.ClearTickListStateRequest
-	296, // 222: sickrock.SickRock.ListRollups:input_type -> sickrock.ListRollupsRequest
-	298, // 223: sickrock.SickRock.RunRollup:input_type -> sickrock.RunRollupRequest
-	136, // 224: sickrock.SickRock.Init:output_type -> sickrock.InitResponse
-	1,   // 225: sickrock.SickRock.Ping:output_type -> sickrock.PingResponse
-	138, // 226: sickrock.SickRock.Login:output_type -> sickrock.LoginResponse
-	140, // 227: sickrock.SickRock.Logout:output_type -> sickrock.LogoutResponse
-	144, // 228: sickrock.SickRock.ValidateToken:output_type -> sickrock.ValidateTokenResponse
-	142, // 229: sickrock.SickRock.ResetUserPassword:output_type -> sickrock.ResetUserPasswordResponse
-	146, // 230: sickrock.SickRock.ChangePassword:output_type -> sickrock.ChangePasswordResponse
-	153, // 231: sickrock.SickRock.ListUsers:output_type -> sickrock.ListUsersResponse
-	155, // 232: sickrock.SickRock.GetUser:output_type -> sickrock.GetUserResponse
-	157, // 233: sickrock.SickRock.CreateUser:output_type -> sickrock.CreateUserResponse
-	159, // 234: sickrock.SickRock.DeleteUser:output_type -> sickrock.DeleteUserResponse
-	161, // 235: sickrock.SickRock.ListRbacPermissions:output_type -> sickrock.ListRbacPermissionsResponse
-	163, // 236: sickrock.SickRock.ListRbacRoles:output_type -> sickrock.ListRbacRolesResponse
-	165, // 237: sickrock.SickRock.CreateRbacRole:output_type -> sickrock.CreateRbacRoleResponse
-	167, // 238: sickrock.SickRock.UpdateRbacRole:output_type -> sickrock.UpdateRbacRoleResponse
-	169, // 239: sickrock.SickRock.DeleteRbacRole:output_type -> sickrock.DeleteRbacRoleResponse
-	171, // 240: sickrock.SickRock.GetUserRbacRoles:output_type -> sickrock.GetUserRbacRolesResponse
-	174, // 241: sickrock.SickRock.GetUserEffectiveRoleGrants:output_type -> sickrock.GetUserEffectiveRoleGrantsResponse
-	176, // 242: sickrock.SickRock.GetUserGroupRbacRoles:output_type -> sickrock.GetUserGroupRbacRolesResponse
-	178, // 243: sickrock.SickRock.SetUserGroupRbacRoles:output_type -> sickrock.SetUserGroupRbacRolesResponse
-	181, // 244: sickrock.SickRock.ListGroupTableRoleGrants:output_type -> sickrock.ListGroupTableRoleGrantsResponse
-	183, // 245: sickrock.SickRock.SetGroupTableRoleGrants:output_type -> sickrock.SetGroupTableRoleGrantsResponse
-	188, // 246: sickrock.SickRock.ListTableShareGrants:output_type -> sickrock.ListTableShareGrantsResponse
-	190, // 247: sickrock.SickRock.SetTableShareGrants:output_type -> sickrock.SetTableShareGrantsResponse
-	192, // 248: sickrock.SickRock.GetRbacRoleUsers:output_type -> sickrock.GetRbacRoleUsersResponse
-	194, // 249: sickrock.SickRock.GetRbacRoleGroups:output_type -> sickrock.GetRbacRoleGroupsResponse
-	196, // 250: sickrock.SickRock.GetMyPermissionsAudit:output_type -> sickrock.GetMyPermissionsAuditResponse
-	198, // 251: sickrock.SickRock.ListUserGroups:output_type -> sickrock.ListUserGroupsResponse
-	200, // 252: sickrock.SickRock.CreateUserGroup:output_type -> sickrock.CreateUserGroupResponse
-	202, // 253: sickrock.SickRock.DeleteUserGroup:output_type -> sickrock.DeleteUserGroupResponse
-	204, // 254: sickrock.SickRock.GetUserGroupMembers:output_type -> sickrock.GetUserGroupMembersResponse
-	206, // 255: sickrock.SickRock.SetUserGroupMembers:output_type -> sickrock.SetUserGroupMembersResponse
-	208, // 256: sickrock.SickRock.GenerateDeviceCode:output_type -> sickrock.GenerateDeviceCodeResponse
-	210, // 257: sickrock.SickRock.ClaimDeviceCode:output_type -> sickrock.ClaimDeviceCodeResponse
-	212, // 258: sickrock.SickRock.CheckDeviceCode:output_type -> sickrock.CheckDeviceCodeResponse
-	214, // 259: sickrock.SickRock.GetDeviceCodeSession:output_type -> sickrock.GetDeviceCodeSessionResponse
-	4,   // 260: sickrock.SickRock.GetNavigationLinks:output_type -> sickrock.GetNavigationLinksResponse
-	7,   // 261: sickrock.SickRock.GetTableConfigurations:output_type -> sickrock.GetTableConfigurationsResponse
-	9,   // 262: sickrock.SickRock.CreateTable:output_type -> sickrock.CreateTableResponse
-	11,  // 263: sickrock.SickRock.CreateTableConfiguration:output_type -> sickrock.CreateTableConfigurationResponse
-	14,  // 264: sickrock.SickRock.GetDatabaseTables:output_type -> sickrock.GetDatabaseTablesResponse
-	19,  // 265: sickrock.SickRock.GetNavigation:output_type -> sickrock.GetNavigationResponse
-	22,  // 266: sickrock.SickRock.SetWorkflowNavigationMembers:output_type -> sickrock.SetWorkflowNavigationMembersResponse
-	24,  // 267: sickrock.SickRock.GetReadOnlyCalendarExport:output_type -> sickrock.GetReadOnlyCalendarExportResponse
-	27,  // 268: sickrock.SickRock.ListAccessibleReadOnlyExports:output_type -> sickrock.ListAccessibleReadOnlyExportsResponse
-	31,  // 269: sickrock.SickRock.ListRssCalendarFeeds:output_type -> sickrock.ListRssCalendarFeedsResponse
-	33,  // 270: sickrock.SickRock.GetRssCalendarFeed:output_type -> sickrock.GetRssCalendarFeedResponse
-	35,  // 271: sickrock.SickRock.SaveRssCalendarFeed:output_type -> sickrock.SaveRssCalendarFeedResponse
-	37,  // 272: sickrock.SickRock.DeleteRssCalendarFeed:output_type -> sickrock.DeleteRssCalendarFeedResponse
-	39,  // 273: sickrock.SickRock.RefreshRssCalendarFeed:output_type -> sickrock.RefreshRssCalendarFeedResponse
-	41,  // 274: sickrock.SickRock.PreviewRssCalendarFeed:output_type -> sickrock.PreviewRssCalendarFeedResponse
-	44,  // 275: sickrock.SickRock.ListItems:output_type -> sickrock.ListItemsResponse
-	46,  // 276: sickrock.SickRock.CreateItem:output_type -> sickrock.CreateItemResponse
-	48,  // 277: sickrock.SickRock.AddItemQuantity:output_type -> sickrock.AddItemQuantityResponse
-	51,  // 278: sickrock.SickRock.UploadImage:output_type -> sickrock.UploadImageResponse
-	53,  // 279: sickrock.SickRock.GetItem:output_type -> sickrock.GetItemResponse
-	55,  // 280: sickrock.SickRock.EditItem:output_type -> sickrock.EditItemResponse
-	57,  // 281: sickrock.SickRock.DeleteItem:output_type -> sickrock.DeleteItemResponse
-	74,  // 282: sickrock.SickRock.GetTableStructure:output_type -> sickrock.GetTableStructureResponse
-	185, // 283: sickrock.SickRock.GetTableAccess:output_type -> sickrock.GetTableAccessResponse
-	74,  // 284: sickrock.SickRock.AddTableColumn:output_type -> sickrock.GetTableStructureResponse
-	82,  // 285: sickrock.SickRock.CreateTableView:output_type -> sickrock.CreateTableViewResponse
-	84,  // 286: sickrock.SickRock.UpdateTableView:output_type -> sickrock.UpdateTableViewResponse
-	87,  // 287: sickrock.SickRock.GetTableViews:output_type -> sickrock.GetTableViewsResponse
-	103, // 288: sickrock.SickRock.DeleteTableView:output_type -> sickrock.DeleteTableViewResponse
-	99,  // 289: sickrock.SickRock.SetUserDefaultTableView:output_type -> sickrock.SetUserDefaultTableViewResponse
-	101, // 290: sickrock.SickRock.SetTableDefaultView:output_type -> sickrock.SetTableDefaultViewResponse
-	91,  // 291: sickrock.SickRock.ListHealthIssues:output_type -> sickrock.ListHealthIssuesResponse
-	93,  // 292: sickrock.SickRock.GetHealthSummary:output_type -> sickrock.GetHealthSummaryResponse
-	95,  // 293: sickrock.SickRock.RunHealthChecks:output_type -> sickrock.RunHealthChecksResponse
-	97,  // 294: sickrock.SickRock.AcknowledgeHealthIssue:output_type -> sickrock.AcknowledgeHealthIssueResponse
-	109, // 295: sickrock.SickRock.CreateForeignKey:output_type -> sickrock.CreateForeignKeyResponse
-	111, // 296: sickrock.SickRock.GetForeignKeys:output_type -> sickrock.GetForeignKeysResponse
-	113, // 297: sickrock.SickRock.DeleteForeignKey:output_type -> sickrock.DeleteForeignKeyResponse
-	107, // 298: sickrock.SickRock.UpdateTableRelation:output_type -> sickrock.UpdateTableRelationResponse
-	78,  // 299: sickrock.SickRock.SetItemPageLayout:output_type -> sickrock.SetItemPageLayoutResponse
-	66,  // 300: sickrock.SickRock.SetItemFieldGroups:output_type -> sickrock.SetItemFieldGroupsResponse
-	69,  // 301: sickrock.SickRock.SetColumnDisplaySettings:output_type -> sickrock.SetColumnDisplaySettingsResponse
-	71,  // 302: sickrock.SickRock.SetTableRowLabels:output_type -> sickrock.SetTableRowLabelsResponse
-	73,  // 303: sickrock.SickRock.SetTableDefaultExportView:output_type -> sickrock.SetTableDefaultExportViewResponse
-	115, // 304: sickrock.SickRock.ChangeColumnType:output_type -> sickrock.ChangeColumnTypeResponse
-	117, // 305: sickrock.SickRock.DropColumn:output_type -> sickrock.DropColumnResponse
-	119, // 306: sickrock.SickRock.ChangeColumnName:output_type -> sickrock.ChangeColumnNameResponse
-	122, // 307: sickrock.SickRock.GetMostRecentlyViewed:output_type -> sickrock.GetMostRecentlyViewedResponse
-	125, // 308: sickrock.SickRock.GetDashboards:output_type -> sickrock.GetDashboardsResponse
-	127, // 309: sickrock.SickRock.CreateDashboard:output_type -> sickrock.CreateDashboardResponse
-	131, // 310: sickrock.SickRock.GetDashboardComponentRules:output_type -> sickrock.GetDashboardComponentRulesResponse
-	133, // 311: sickrock.SickRock.CreateDashboardComponentRule:output_type -> sickrock.CreateDashboardComponentRuleResponse
-	216, // 312: sickrock.SickRock.GetSystemInfo:output_type -> sickrock.GetSystemInfoResponse
-	218, // 313: sickrock.SickRock.GetUserBookmarks:output_type -> sickrock.GetUserBookmarksResponse
-	234, // 314: sickrock.SickRock.GetHomeLayout:output_type -> sickrock.GetHomeLayoutResponse
-	236, // 315: sickrock.SickRock.SetHomeLayout:output_type -> sickrock.SetHomeLayoutResponse
-	238, // 316: sickrock.SickRock.SetDisplayName:output_type -> sickrock.SetDisplayNameResponse
-	220, // 317: sickrock.SickRock.CreateUserBookmark:output_type -> sickrock.CreateUserBookmarkResponse
-	222, // 318: sickrock.SickRock.DeleteUserBookmark:output_type -> sickrock.DeleteUserBookmarkResponse
-	240, // 319: sickrock.SickRock.CreateAPIKey:output_type -> sickrock.CreateAPIKeyResponse
-	242, // 320: sickrock.SickRock.GetAPIKeys:output_type -> sickrock.GetAPIKeysResponse
-	244, // 321: sickrock.SickRock.UpdateAPIKey:output_type -> sickrock.UpdateAPIKeyResponse
-	228, // 322: sickrock.SickRock.GetUIUsageSettings:output_type -> sickrock.GetUIUsageSettingsResponse
-	230, // 323: sickrock.SickRock.SetUIUsageTracking:output_type -> sickrock.SetUIUsageTrackingResponse
-	226, // 324: sickrock.SickRock.RecordUIUsage:output_type -> sickrock.RecordUIUsageResponse
-	232, // 325: sickrock.SickRock.ClearUIUsageLog:output_type -> sickrock.ClearUIUsageLogResponse
-	246, // 326: sickrock.SickRock.DeleteAPIKey:output_type -> sickrock.DeleteAPIKeyResponse
-	248, // 327: sickrock.SickRock.DeactivateAPIKey:output_type -> sickrock.DeactivateAPIKeyResponse
-	255, // 328: sickrock.SickRock.GetConditionalFormattingRules:output_type -> sickrock.GetConditionalFormattingRulesResponse
-	257, // 329: sickrock.SickRock.CreateConditionalFormattingRule:output_type -> sickrock.CreateConditionalFormattingRuleResponse
-	261, // 330: sickrock.SickRock.UpdateConditionalFormattingRule:output_type -> sickrock.UpdateConditionalFormattingRuleResponse
-	259, // 331: sickrock.SickRock.DeleteConditionalFormattingRule:output_type -> sickrock.DeleteConditionalFormattingRuleResponse
-	266, // 332: sickrock.SickRock.GetNotificationEvents:output_type -> sickrock.GetNotificationEventsResponse
-	268, // 333: sickrock.SickRock.GetUserNotificationChannels:output_type -> sickrock.GetUserNotificationChannelsResponse
-	270, // 334: sickrock.SickRock.CreateUserNotificationChannel:output_type -> sickrock.CreateUserNotificationChannelResponse
-	272, // 335: sickrock.SickRock.UpdateUserNotificationChannel:output_type -> sickrock.UpdateUserNotificationChannelResponse
-	274, // 336: sickrock.SickRock.DeleteUserNotificationChannel:output_type -> sickrock.DeleteUserNotificationChannelResponse
-	276, // 337: sickrock.SickRock.SendTestNotification:output_type -> sickrock.SendTestNotificationResponse
-	278, // 338: sickrock.SickRock.GetUserNotificationSubscriptions:output_type -> sickrock.GetUserNotificationSubscriptionsResponse
-	280, // 339: sickrock.SickRock.CreateUserNotificationSubscription:output_type -> sickrock.CreateUserNotificationSubscriptionResponse
-	282, // 340: sickrock.SickRock.DeleteUserNotificationSubscription:output_type -> sickrock.DeleteUserNotificationSubscriptionResponse
-	285, // 341: sickrock.SickRock.ListNotifiableUsers:output_type -> sickrock.ListNotifiableUsersResponse
-	288, // 342: sickrock.SickRock.NotifyUsers:output_type -> sickrock.NotifyUsersResponse
-	290, // 343: sickrock.SickRock.GetTickListState:output_type -> sickrock.GetTickListStateResponse
-	292, // 344: sickrock.SickRock.SetTickListCompletion:output_type -> sickrock.SetTickListCompletionResponse
-	294, // 345: sickrock.SickRock.ClearTickListState:output_type -> sickrock.ClearTickListStateResponse
-	297, // 346: sickrock.SickRock.ListRollups:output_type -> sickrock.ListRollupsResponse
-	299, // 347: sickrock.SickRock.RunRollup:output_type -> sickrock.RunRollupResponse
-	224, // [224:348] is the sub-list for method output_type
-	100, // [100:224] is the sub-list for method input_type
+	231, // 200: sickrock.SickRock.SetUIUsageBundleSharing:input_type -> sickrock.SetUIUsageBundleSharingRequest
+	225, // 201: sickrock.SickRock.RecordUIUsage:input_type -> sickrock.RecordUIUsageRequest
+	233, // 202: sickrock.SickRock.ClearUIUsageLog:input_type -> sickrock.ClearUIUsageLogRequest
+	247, // 203: sickrock.SickRock.DeleteAPIKey:input_type -> sickrock.DeleteAPIKeyRequest
+	249, // 204: sickrock.SickRock.DeactivateAPIKey:input_type -> sickrock.DeactivateAPIKeyRequest
+	256, // 205: sickrock.SickRock.GetConditionalFormattingRules:input_type -> sickrock.GetConditionalFormattingRulesRequest
+	258, // 206: sickrock.SickRock.CreateConditionalFormattingRule:input_type -> sickrock.CreateConditionalFormattingRuleRequest
+	262, // 207: sickrock.SickRock.UpdateConditionalFormattingRule:input_type -> sickrock.UpdateConditionalFormattingRuleRequest
+	260, // 208: sickrock.SickRock.DeleteConditionalFormattingRule:input_type -> sickrock.DeleteConditionalFormattingRuleRequest
+	267, // 209: sickrock.SickRock.GetNotificationEvents:input_type -> sickrock.GetNotificationEventsRequest
+	269, // 210: sickrock.SickRock.GetUserNotificationChannels:input_type -> sickrock.GetUserNotificationChannelsRequest
+	271, // 211: sickrock.SickRock.CreateUserNotificationChannel:input_type -> sickrock.CreateUserNotificationChannelRequest
+	273, // 212: sickrock.SickRock.UpdateUserNotificationChannel:input_type -> sickrock.UpdateUserNotificationChannelRequest
+	275, // 213: sickrock.SickRock.DeleteUserNotificationChannel:input_type -> sickrock.DeleteUserNotificationChannelRequest
+	277, // 214: sickrock.SickRock.SendTestNotification:input_type -> sickrock.SendTestNotificationRequest
+	279, // 215: sickrock.SickRock.GetUserNotificationSubscriptions:input_type -> sickrock.GetUserNotificationSubscriptionsRequest
+	281, // 216: sickrock.SickRock.CreateUserNotificationSubscription:input_type -> sickrock.CreateUserNotificationSubscriptionRequest
+	283, // 217: sickrock.SickRock.DeleteUserNotificationSubscription:input_type -> sickrock.DeleteUserNotificationSubscriptionRequest
+	285, // 218: sickrock.SickRock.ListNotifiableUsers:input_type -> sickrock.ListNotifiableUsersRequest
+	288, // 219: sickrock.SickRock.NotifyUsers:input_type -> sickrock.NotifyUsersRequest
+	291, // 220: sickrock.SickRock.GetTickListState:input_type -> sickrock.GetTickListStateRequest
+	293, // 221: sickrock.SickRock.SetTickListCompletion:input_type -> sickrock.SetTickListCompletionRequest
+	295, // 222: sickrock.SickRock.ClearTickListState:input_type -> sickrock.ClearTickListStateRequest
+	298, // 223: sickrock.SickRock.ListRollups:input_type -> sickrock.ListRollupsRequest
+	300, // 224: sickrock.SickRock.RunRollup:input_type -> sickrock.RunRollupRequest
+	136, // 225: sickrock.SickRock.Init:output_type -> sickrock.InitResponse
+	1,   // 226: sickrock.SickRock.Ping:output_type -> sickrock.PingResponse
+	138, // 227: sickrock.SickRock.Login:output_type -> sickrock.LoginResponse
+	140, // 228: sickrock.SickRock.Logout:output_type -> sickrock.LogoutResponse
+	144, // 229: sickrock.SickRock.ValidateToken:output_type -> sickrock.ValidateTokenResponse
+	142, // 230: sickrock.SickRock.ResetUserPassword:output_type -> sickrock.ResetUserPasswordResponse
+	146, // 231: sickrock.SickRock.ChangePassword:output_type -> sickrock.ChangePasswordResponse
+	153, // 232: sickrock.SickRock.ListUsers:output_type -> sickrock.ListUsersResponse
+	155, // 233: sickrock.SickRock.GetUser:output_type -> sickrock.GetUserResponse
+	157, // 234: sickrock.SickRock.CreateUser:output_type -> sickrock.CreateUserResponse
+	159, // 235: sickrock.SickRock.DeleteUser:output_type -> sickrock.DeleteUserResponse
+	161, // 236: sickrock.SickRock.ListRbacPermissions:output_type -> sickrock.ListRbacPermissionsResponse
+	163, // 237: sickrock.SickRock.ListRbacRoles:output_type -> sickrock.ListRbacRolesResponse
+	165, // 238: sickrock.SickRock.CreateRbacRole:output_type -> sickrock.CreateRbacRoleResponse
+	167, // 239: sickrock.SickRock.UpdateRbacRole:output_type -> sickrock.UpdateRbacRoleResponse
+	169, // 240: sickrock.SickRock.DeleteRbacRole:output_type -> sickrock.DeleteRbacRoleResponse
+	171, // 241: sickrock.SickRock.GetUserRbacRoles:output_type -> sickrock.GetUserRbacRolesResponse
+	174, // 242: sickrock.SickRock.GetUserEffectiveRoleGrants:output_type -> sickrock.GetUserEffectiveRoleGrantsResponse
+	176, // 243: sickrock.SickRock.GetUserGroupRbacRoles:output_type -> sickrock.GetUserGroupRbacRolesResponse
+	178, // 244: sickrock.SickRock.SetUserGroupRbacRoles:output_type -> sickrock.SetUserGroupRbacRolesResponse
+	181, // 245: sickrock.SickRock.ListGroupTableRoleGrants:output_type -> sickrock.ListGroupTableRoleGrantsResponse
+	183, // 246: sickrock.SickRock.SetGroupTableRoleGrants:output_type -> sickrock.SetGroupTableRoleGrantsResponse
+	188, // 247: sickrock.SickRock.ListTableShareGrants:output_type -> sickrock.ListTableShareGrantsResponse
+	190, // 248: sickrock.SickRock.SetTableShareGrants:output_type -> sickrock.SetTableShareGrantsResponse
+	192, // 249: sickrock.SickRock.GetRbacRoleUsers:output_type -> sickrock.GetRbacRoleUsersResponse
+	194, // 250: sickrock.SickRock.GetRbacRoleGroups:output_type -> sickrock.GetRbacRoleGroupsResponse
+	196, // 251: sickrock.SickRock.GetMyPermissionsAudit:output_type -> sickrock.GetMyPermissionsAuditResponse
+	198, // 252: sickrock.SickRock.ListUserGroups:output_type -> sickrock.ListUserGroupsResponse
+	200, // 253: sickrock.SickRock.CreateUserGroup:output_type -> sickrock.CreateUserGroupResponse
+	202, // 254: sickrock.SickRock.DeleteUserGroup:output_type -> sickrock.DeleteUserGroupResponse
+	204, // 255: sickrock.SickRock.GetUserGroupMembers:output_type -> sickrock.GetUserGroupMembersResponse
+	206, // 256: sickrock.SickRock.SetUserGroupMembers:output_type -> sickrock.SetUserGroupMembersResponse
+	208, // 257: sickrock.SickRock.GenerateDeviceCode:output_type -> sickrock.GenerateDeviceCodeResponse
+	210, // 258: sickrock.SickRock.ClaimDeviceCode:output_type -> sickrock.ClaimDeviceCodeResponse
+	212, // 259: sickrock.SickRock.CheckDeviceCode:output_type -> sickrock.CheckDeviceCodeResponse
+	214, // 260: sickrock.SickRock.GetDeviceCodeSession:output_type -> sickrock.GetDeviceCodeSessionResponse
+	4,   // 261: sickrock.SickRock.GetNavigationLinks:output_type -> sickrock.GetNavigationLinksResponse
+	7,   // 262: sickrock.SickRock.GetTableConfigurations:output_type -> sickrock.GetTableConfigurationsResponse
+	9,   // 263: sickrock.SickRock.CreateTable:output_type -> sickrock.CreateTableResponse
+	11,  // 264: sickrock.SickRock.CreateTableConfiguration:output_type -> sickrock.CreateTableConfigurationResponse
+	14,  // 265: sickrock.SickRock.GetDatabaseTables:output_type -> sickrock.GetDatabaseTablesResponse
+	19,  // 266: sickrock.SickRock.GetNavigation:output_type -> sickrock.GetNavigationResponse
+	22,  // 267: sickrock.SickRock.SetWorkflowNavigationMembers:output_type -> sickrock.SetWorkflowNavigationMembersResponse
+	24,  // 268: sickrock.SickRock.GetReadOnlyCalendarExport:output_type -> sickrock.GetReadOnlyCalendarExportResponse
+	27,  // 269: sickrock.SickRock.ListAccessibleReadOnlyExports:output_type -> sickrock.ListAccessibleReadOnlyExportsResponse
+	31,  // 270: sickrock.SickRock.ListRssCalendarFeeds:output_type -> sickrock.ListRssCalendarFeedsResponse
+	33,  // 271: sickrock.SickRock.GetRssCalendarFeed:output_type -> sickrock.GetRssCalendarFeedResponse
+	35,  // 272: sickrock.SickRock.SaveRssCalendarFeed:output_type -> sickrock.SaveRssCalendarFeedResponse
+	37,  // 273: sickrock.SickRock.DeleteRssCalendarFeed:output_type -> sickrock.DeleteRssCalendarFeedResponse
+	39,  // 274: sickrock.SickRock.RefreshRssCalendarFeed:output_type -> sickrock.RefreshRssCalendarFeedResponse
+	41,  // 275: sickrock.SickRock.PreviewRssCalendarFeed:output_type -> sickrock.PreviewRssCalendarFeedResponse
+	44,  // 276: sickrock.SickRock.ListItems:output_type -> sickrock.ListItemsResponse
+	46,  // 277: sickrock.SickRock.CreateItem:output_type -> sickrock.CreateItemResponse
+	48,  // 278: sickrock.SickRock.AddItemQuantity:output_type -> sickrock.AddItemQuantityResponse
+	51,  // 279: sickrock.SickRock.UploadImage:output_type -> sickrock.UploadImageResponse
+	53,  // 280: sickrock.SickRock.GetItem:output_type -> sickrock.GetItemResponse
+	55,  // 281: sickrock.SickRock.EditItem:output_type -> sickrock.EditItemResponse
+	57,  // 282: sickrock.SickRock.DeleteItem:output_type -> sickrock.DeleteItemResponse
+	74,  // 283: sickrock.SickRock.GetTableStructure:output_type -> sickrock.GetTableStructureResponse
+	185, // 284: sickrock.SickRock.GetTableAccess:output_type -> sickrock.GetTableAccessResponse
+	74,  // 285: sickrock.SickRock.AddTableColumn:output_type -> sickrock.GetTableStructureResponse
+	82,  // 286: sickrock.SickRock.CreateTableView:output_type -> sickrock.CreateTableViewResponse
+	84,  // 287: sickrock.SickRock.UpdateTableView:output_type -> sickrock.UpdateTableViewResponse
+	87,  // 288: sickrock.SickRock.GetTableViews:output_type -> sickrock.GetTableViewsResponse
+	103, // 289: sickrock.SickRock.DeleteTableView:output_type -> sickrock.DeleteTableViewResponse
+	99,  // 290: sickrock.SickRock.SetUserDefaultTableView:output_type -> sickrock.SetUserDefaultTableViewResponse
+	101, // 291: sickrock.SickRock.SetTableDefaultView:output_type -> sickrock.SetTableDefaultViewResponse
+	91,  // 292: sickrock.SickRock.ListHealthIssues:output_type -> sickrock.ListHealthIssuesResponse
+	93,  // 293: sickrock.SickRock.GetHealthSummary:output_type -> sickrock.GetHealthSummaryResponse
+	95,  // 294: sickrock.SickRock.RunHealthChecks:output_type -> sickrock.RunHealthChecksResponse
+	97,  // 295: sickrock.SickRock.AcknowledgeHealthIssue:output_type -> sickrock.AcknowledgeHealthIssueResponse
+	109, // 296: sickrock.SickRock.CreateForeignKey:output_type -> sickrock.CreateForeignKeyResponse
+	111, // 297: sickrock.SickRock.GetForeignKeys:output_type -> sickrock.GetForeignKeysResponse
+	113, // 298: sickrock.SickRock.DeleteForeignKey:output_type -> sickrock.DeleteForeignKeyResponse
+	107, // 299: sickrock.SickRock.UpdateTableRelation:output_type -> sickrock.UpdateTableRelationResponse
+	78,  // 300: sickrock.SickRock.SetItemPageLayout:output_type -> sickrock.SetItemPageLayoutResponse
+	66,  // 301: sickrock.SickRock.SetItemFieldGroups:output_type -> sickrock.SetItemFieldGroupsResponse
+	69,  // 302: sickrock.SickRock.SetColumnDisplaySettings:output_type -> sickrock.SetColumnDisplaySettingsResponse
+	71,  // 303: sickrock.SickRock.SetTableRowLabels:output_type -> sickrock.SetTableRowLabelsResponse
+	73,  // 304: sickrock.SickRock.SetTableDefaultExportView:output_type -> sickrock.SetTableDefaultExportViewResponse
+	115, // 305: sickrock.SickRock.ChangeColumnType:output_type -> sickrock.ChangeColumnTypeResponse
+	117, // 306: sickrock.SickRock.DropColumn:output_type -> sickrock.DropColumnResponse
+	119, // 307: sickrock.SickRock.ChangeColumnName:output_type -> sickrock.ChangeColumnNameResponse
+	122, // 308: sickrock.SickRock.GetMostRecentlyViewed:output_type -> sickrock.GetMostRecentlyViewedResponse
+	125, // 309: sickrock.SickRock.GetDashboards:output_type -> sickrock.GetDashboardsResponse
+	127, // 310: sickrock.SickRock.CreateDashboard:output_type -> sickrock.CreateDashboardResponse
+	131, // 311: sickrock.SickRock.GetDashboardComponentRules:output_type -> sickrock.GetDashboardComponentRulesResponse
+	133, // 312: sickrock.SickRock.CreateDashboardComponentRule:output_type -> sickrock.CreateDashboardComponentRuleResponse
+	216, // 313: sickrock.SickRock.GetSystemInfo:output_type -> sickrock.GetSystemInfoResponse
+	218, // 314: sickrock.SickRock.GetUserBookmarks:output_type -> sickrock.GetUserBookmarksResponse
+	236, // 315: sickrock.SickRock.GetHomeLayout:output_type -> sickrock.GetHomeLayoutResponse
+	238, // 316: sickrock.SickRock.SetHomeLayout:output_type -> sickrock.SetHomeLayoutResponse
+	240, // 317: sickrock.SickRock.SetDisplayName:output_type -> sickrock.SetDisplayNameResponse
+	220, // 318: sickrock.SickRock.CreateUserBookmark:output_type -> sickrock.CreateUserBookmarkResponse
+	222, // 319: sickrock.SickRock.DeleteUserBookmark:output_type -> sickrock.DeleteUserBookmarkResponse
+	242, // 320: sickrock.SickRock.CreateAPIKey:output_type -> sickrock.CreateAPIKeyResponse
+	244, // 321: sickrock.SickRock.GetAPIKeys:output_type -> sickrock.GetAPIKeysResponse
+	246, // 322: sickrock.SickRock.UpdateAPIKey:output_type -> sickrock.UpdateAPIKeyResponse
+	228, // 323: sickrock.SickRock.GetUIUsageSettings:output_type -> sickrock.GetUIUsageSettingsResponse
+	230, // 324: sickrock.SickRock.SetUIUsageTracking:output_type -> sickrock.SetUIUsageTrackingResponse
+	232, // 325: sickrock.SickRock.SetUIUsageBundleSharing:output_type -> sickrock.SetUIUsageBundleSharingResponse
+	226, // 326: sickrock.SickRock.RecordUIUsage:output_type -> sickrock.RecordUIUsageResponse
+	234, // 327: sickrock.SickRock.ClearUIUsageLog:output_type -> sickrock.ClearUIUsageLogResponse
+	248, // 328: sickrock.SickRock.DeleteAPIKey:output_type -> sickrock.DeleteAPIKeyResponse
+	250, // 329: sickrock.SickRock.DeactivateAPIKey:output_type -> sickrock.DeactivateAPIKeyResponse
+	257, // 330: sickrock.SickRock.GetConditionalFormattingRules:output_type -> sickrock.GetConditionalFormattingRulesResponse
+	259, // 331: sickrock.SickRock.CreateConditionalFormattingRule:output_type -> sickrock.CreateConditionalFormattingRuleResponse
+	263, // 332: sickrock.SickRock.UpdateConditionalFormattingRule:output_type -> sickrock.UpdateConditionalFormattingRuleResponse
+	261, // 333: sickrock.SickRock.DeleteConditionalFormattingRule:output_type -> sickrock.DeleteConditionalFormattingRuleResponse
+	268, // 334: sickrock.SickRock.GetNotificationEvents:output_type -> sickrock.GetNotificationEventsResponse
+	270, // 335: sickrock.SickRock.GetUserNotificationChannels:output_type -> sickrock.GetUserNotificationChannelsResponse
+	272, // 336: sickrock.SickRock.CreateUserNotificationChannel:output_type -> sickrock.CreateUserNotificationChannelResponse
+	274, // 337: sickrock.SickRock.UpdateUserNotificationChannel:output_type -> sickrock.UpdateUserNotificationChannelResponse
+	276, // 338: sickrock.SickRock.DeleteUserNotificationChannel:output_type -> sickrock.DeleteUserNotificationChannelResponse
+	278, // 339: sickrock.SickRock.SendTestNotification:output_type -> sickrock.SendTestNotificationResponse
+	280, // 340: sickrock.SickRock.GetUserNotificationSubscriptions:output_type -> sickrock.GetUserNotificationSubscriptionsResponse
+	282, // 341: sickrock.SickRock.CreateUserNotificationSubscription:output_type -> sickrock.CreateUserNotificationSubscriptionResponse
+	284, // 342: sickrock.SickRock.DeleteUserNotificationSubscription:output_type -> sickrock.DeleteUserNotificationSubscriptionResponse
+	287, // 343: sickrock.SickRock.ListNotifiableUsers:output_type -> sickrock.ListNotifiableUsersResponse
+	290, // 344: sickrock.SickRock.NotifyUsers:output_type -> sickrock.NotifyUsersResponse
+	292, // 345: sickrock.SickRock.GetTickListState:output_type -> sickrock.GetTickListStateResponse
+	294, // 346: sickrock.SickRock.SetTickListCompletion:output_type -> sickrock.SetTickListCompletionResponse
+	296, // 347: sickrock.SickRock.ClearTickListState:output_type -> sickrock.ClearTickListStateResponse
+	299, // 348: sickrock.SickRock.ListRollups:output_type -> sickrock.ListRollupsResponse
+	301, // 349: sickrock.SickRock.RunRollup:output_type -> sickrock.RunRollupResponse
+	225, // [225:350] is the sub-list for method output_type
+	100, // [100:225] is the sub-list for method input_type
 	100, // [100:100] is the sub-list for extension type_name
 	100, // [100:100] is the sub-list for extension extendee
 	0,   // [0:100] is the sub-list for field type_name
@@ -18696,14 +18804,14 @@ func file_sickrock_proto_init() {
 	file_sickrock_proto_msgTypes[10].OneofWrappers = []any{}
 	file_sickrock_proto_msgTypes[106].OneofWrappers = []any{}
 	file_sickrock_proto_msgTypes[126].OneofWrappers = []any{}
-	file_sickrock_proto_msgTypes[243].OneofWrappers = []any{}
+	file_sickrock_proto_msgTypes[245].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_sickrock_proto_rawDesc), len(file_sickrock_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   309,
+			NumMessages:   311,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

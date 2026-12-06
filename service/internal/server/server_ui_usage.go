@@ -19,7 +19,8 @@ import (
 
 // UI usage tracking: a user who opts in ("Track and log UI usage") has their navigation through
 // routes, the sidebar and the header recorded by the client and appended to their own JSONL file
-// (uiusage.Store), which only they can download.
+// (uiusage.Store), which they can download. Administrators get it in the activity log bundle only
+// if the user also opts in to that (SetUIUsageBundleSharing).
 
 // UIUsageLogPath is where a user downloads their own log, below the /api prefix.
 const UIUsageLogPath = "/ui-usage.jsonl"
@@ -40,7 +41,15 @@ func (s *SickRockServer) GetUIUsageSettings(ctx context.Context, _ *connect.Requ
 	if err != nil {
 		return nil, connect.NewError(connect.CodeInternal, fmt.Errorf("load UI usage setting: %w", err))
 	}
-	res := &sickrockpb.GetUIUsageSettingsResponse{TrackingEnabled: enabled && s.uiUsage != nil, MaxLines: uiusage.MaxLines}
+	sharing, err := s.repo.UIUsageBundleSharing(ctx, userID)
+	if err != nil {
+		return nil, connect.NewError(connect.CodeInternal, fmt.Errorf("load UI usage sharing setting: %w", err))
+	}
+	res := &sickrockpb.GetUIUsageSettingsResponse{
+		TrackingEnabled:      enabled && s.uiUsage != nil,
+		BundleSharingEnabled: sharing,
+		MaxLines:             uiusage.MaxLines,
+	}
 	if s.uiUsage != nil {
 		count, err := s.uiUsage.LineCount(userID)
 		if err != nil {
@@ -64,6 +73,20 @@ func (s *SickRockServer) SetUIUsageTracking(ctx context.Context, req *connect.Re
 		return nil, connect.NewError(connect.CodeInternal, fmt.Errorf("save UI usage setting: %w", err))
 	}
 	return connect.NewResponse(&sickrockpb.SetUIUsageTrackingResponse{TrackingEnabled: enabled}), nil
+}
+
+// SetUIUsageBundleSharing sets whether administrators may include the caller's log in the activity
+// log bundle. It is a separate opt-in from tracking: the bundle holds a user's log only while both are on.
+func (s *SickRockServer) SetUIUsageBundleSharing(ctx context.Context, req *connect.Request[sickrockpb.SetUIUsageBundleSharingRequest]) (*connect.Response[sickrockpb.SetUIUsageBundleSharingResponse], error) {
+	userID, err := s.getUserIDFromContext(ctx)
+	if err != nil {
+		return nil, err
+	}
+	enabled := req.Msg.GetEnabled()
+	if err := s.repo.SetUIUsageBundleSharing(ctx, userID, enabled); err != nil {
+		return nil, connect.NewError(connect.CodeInternal, fmt.Errorf("save UI usage sharing setting: %w", err))
+	}
+	return connect.NewResponse(&sickrockpb.SetUIUsageBundleSharingResponse{BundleSharingEnabled: enabled}), nil
 }
 
 // RecordUIUsage appends the caller's events to their log. Events from a user who has not opted in
