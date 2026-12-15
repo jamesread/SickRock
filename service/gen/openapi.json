@@ -6463,6 +6463,64 @@
         }
       }
     },
+    "/api/sickrock.SickRock/SetUIUsageBundleSharing": {
+      "post": {
+        "tags": [
+          "sickrock.SickRock"
+        ],
+        "summary": "SetUIUsageBundleSharing",
+        "operationId": "sickrock.SickRock.SetUIUsageBundleSharing",
+        "parameters": [
+          {
+            "name": "Connect-Protocol-Version",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "$ref": "#/components/schemas/connect-protocol-version"
+            }
+          },
+          {
+            "name": "Connect-Timeout-Ms",
+            "in": "header",
+            "schema": {
+              "$ref": "#/components/schemas/connect-timeout-header"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/sickrock.SetUIUsageBundleSharingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "default": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/connect.error"
+                }
+              }
+            }
+          },
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/sickrock.SetUIUsageBundleSharingResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/sickrock.SickRock/SetUIUsageTracking": {
       "post": {
         "tags": [
@@ -9996,6 +10054,11 @@
             "type": "integer",
             "title": "max_lines",
             "format": "int32"
+          },
+          "bundleSharingEnabled": {
+            "type": "boolean",
+            "title": "bundle_sharing_enabled",
+            "description": "Whether the user lets administrators include their log in the activity log bundle (a second\n opt-in, off by default; only matters while tracking is on)."
           }
         },
         "title": "GetUIUsageSettingsResponse",
@@ -12260,6 +12323,28 @@
         "title": "SetTickListCompletionResponse",
         "additionalProperties": false
       },
+      "sickrock.SetUIUsageBundleSharingRequest": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "title": "enabled"
+          }
+        },
+        "title": "SetUIUsageBundleSharingRequest",
+        "additionalProperties": false
+      },
+      "sickrock.SetUIUsageBundleSharingResponse": {
+        "type": "object",
+        "properties": {
+          "bundleSharingEnabled": {
+            "type": "boolean",
+            "title": "bundle_sharing_enabled"
+          }
+        },
+        "title": "SetUIUsageBundleSharingResponse",
+        "additionalProperties": false
+      },
       "sickrock.SetUIUsageTrackingRequest": {
         "type": "object",
         "properties": {
@@ -12494,7 +12579,7 @@
           "kind": {
             "type": "string",
             "title": "kind",
-            "description": "\"route\", \"sidebar\" or \"header\""
+            "description": "\"route\", \"sidebar\", \"header\" or \"feedback\""
           },
           "fromPath": {
             "type": "string",
@@ -12529,6 +12614,11 @@
             "type": "string",
             "title": "app_version",
             "description": "the app version the client loaded"
+          },
+          "text": {
+            "type": "string",
+            "title": "text",
+            "description": "what the user wrote (feedback only)"
           }
         },
         "title": "UIUsageEvent",

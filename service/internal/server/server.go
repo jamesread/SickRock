@@ -16,6 +16,7 @@ import (
 	"connectrpc.com/connect"
 	"github.com/expr-lang/expr"
 	armhealth "github.com/jamesread/armature-health/v2"
+	"github.com/jamesread/armature-health/v2/errorlog"
 	armlayer "github.com/jamesread/armature-iam/layer"
 	"github.com/yuin/goldmark/v2/extension"
 	"github.com/yuin/goldmark/v2/parser"
@@ -36,6 +37,7 @@ type SickRockServer struct {
 	notificationService *notifications.NotificationService
 	auth                *iam.AuthLayer
 	health              *armhealth.Service
+	errorLog            *errorlog.ErrorLog
 	images              *images.Store
 	uiUsage             *uiusage.Store
 	notifyLimiter       notifyLimiter

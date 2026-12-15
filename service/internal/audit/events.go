@@ -10,6 +10,8 @@ const (
 	EventTableDelete = "table.delete"
 	EventTableDenied = "table.denied"
 	EventExportView  = "export.view"
+	// EventActivityLogBundle is an administrator downloading the activity log bundle.
+	EventActivityLogBundle = "activity_log_bundle.download"
 )
 
 const TableConfiguration = "table_logs"

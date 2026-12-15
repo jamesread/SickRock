@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue'
+import { computed, ref, onMounted } from 'vue'
+import { HugeiconsIcon } from '@hugeicons/vue'
 
 import { createApiClient } from '../stores/api'
 import Section from 'picocrank/vue/components/Section.vue'
@@ -10,6 +11,8 @@ import NotificationBlock from 'picocrank/vue/components/NotificationBlock.vue'
 import {
   Activity01Icon,
   AddIcon,
+  Download01Icon,
+  FileZipIcon,
   HomeIcon,
   KeyIcon,
   DatabaseIcon,
@@ -26,6 +29,7 @@ import {
   canViewAuditLogs,
 } from '../utils/rbacAccess'
 import { useAuthStore } from '../stores/auth'
+import { downloadAuthenticated } from '../utils/download'
 
 const authStore = useAuthStore()
 const client = createApiClient()
@@ -40,6 +44,24 @@ const totalTables = ref<number>(0)
 const totalItems = ref<number>(0)
 
 const localNavigation = ref<InstanceType<typeof Navigation> | null>(null)
+
+const isSystemAdmin = computed(() => canManageSystemSettings(
+  authStore.user?.rbacPermissions ?? authStore.initResponse?.rbacPermissions ?? [],
+  authStore.user?.rbacIsSuperuser ?? authStore.initResponse?.rbacIsSuperuser ?? false,
+))
+const downloadingBundle = ref(false)
+
+async function downloadActivityLogBundle() {
+  downloadingBundle.value = true
+  error.value = null
+  try {
+    await downloadAuthenticated('/api/activity-log-bundle.zip', 'sickrock-activity.zip')
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : String(e)
+  } finally {
+    downloadingBundle.value = false
+  }
+}
 
 onMounted(async () => {
   await loadBuildInfo()
@@ -264,6 +286,25 @@ async function loadDatabaseStats() {
         <Navigation ref="localNavigation">
           <NavigationGrid />
         </Navigation>
+      </Section>
+
+      <Section
+        v-if="isSystemAdmin"
+        title="Activity log bundle"
+        subtitle="Logs to analyse for things to fix and improve"
+        :icon="FileZipIcon"
+      >
+        <template #toolbar>
+          <button type="button" class="inline-icon neutral" :disabled="downloadingBundle" @click="downloadActivityLogBundle">
+            <HugeiconsIcon :icon="Download01Icon" width="1em" height="1em" aria-hidden="true" />
+            <span>{{ downloadingBundle ? 'Preparing…' : 'Download bundle' }}</span>
+          </button>
+        </template>
+        <p>
+          A zip of health check issues (including resolved ones), the errors the server logged in the last
+          24 hours, and the UI usage logs and feedback of users who have opted in to sharing them, identified by
+          user id only. Its README describes each file. Downloads are recorded in the audit log.
+        </p>
       </Section>
 
       <Section title="System Diagnostics" :icon="ComputerIcon">

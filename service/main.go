@@ -236,6 +236,7 @@ func main() {
 	srv := srvpkg.NewSickRockServer(repository, authLayer)
 	configureImageStore(cfg, srv)
 	configureUIUsageStore(cfg, srv)
+	srv.SetErrorLog(errorLog)
 
 	frontendDir := findFrontendDir()
 
@@ -314,6 +315,7 @@ func newRouter(srv *srvpkg.SickRockServer, authLayer *iam.AuthLayer, frontendDir
 	mux.Handle(path, handler)
 	mux.Handle(srvpkg.ImagesPathPrefix, authLayer.WrapHandler(srv.ImageHandler()))
 	mux.Handle(srvpkg.UIUsageLogPath, authLayer.WrapHandler(srv.UIUsageLogHandler()))
+	mux.Handle(srvpkg.ActivityLogBundlePath, authLayer.WrapHandler(srv.ActivityLogBundleHandler()))
 
 	gin.SetMode(gin.ReleaseMode)
 	router := gin.New()

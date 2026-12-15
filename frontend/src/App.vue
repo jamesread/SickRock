@@ -3,7 +3,7 @@ import Sidebar from 'picocrank/vue/components/Sidebar.vue'
 import Dialog from 'picocrank/vue/components/Dialog.vue'
 import Navigation from 'picocrank/vue/components/Navigation.vue'
 import { ref, onMounted, onUnmounted, computed, watch, provide, nextTick } from 'vue'
-import { Activity01Icon, DatabaseIcon, DatabaseSettingIcon, PhoneArrowDownFreeIcons, HomeIcon, CheckmarkSquare03Icon, BookmarkIcon, QuestionIcon, Delete01Icon, Download01Icon, LayoutIcon } from '@hugeicons/core-free-icons'
+import { Activity01Icon, DatabaseIcon, DatabaseSettingIcon, PhoneArrowDownFreeIcons, HomeIcon, CheckmarkSquare03Icon, BookmarkIcon, QuestionIcon, Delete01Icon, Download01Icon, LayoutIcon, MessageAdd01Icon } from '@hugeicons/core-free-icons'
 import { canAccessControlPanel } from './utils/rbacAccess'
 import { createApiClient } from './stores/api'
 import Header from 'picocrank/vue/components/Header.vue'
@@ -17,6 +17,7 @@ import { HugeiconsIcon } from '@hugeicons/vue'
 import HugeIcon from './components/HugeIcon.vue'
 import { useKeyboardShortcuts, type KeyboardShortcut } from './composables/useKeyboardShortcuts'
 import KeyboardShortcutsHelp from './components/KeyboardShortcutsHelp.vue'
+import FeedbackDialog from './components/FeedbackDialog.vue'
 import PWAInstallPrompt from './components/PWAInstallPrompt.vue'
 import NotificationPopups from 'picocrank/vue/components/NotificationPopups.vue'
 import { usePWAInstall } from './composables/usePWAInstall'
@@ -99,6 +100,8 @@ const pinnedWorkflowItems = ref<Array<{ id: number; title: string; path: string;
 
 // Toggle state for bookmark dropdown
 const showBookmarks = ref(false)
+// Header → Feedback (shown while UI usage tracking is on: notes are saved in that log)
+const showFeedback = ref(false)
 
 // Keyboard shortcuts state
 const showShortcutsHelp = ref(false)
@@ -1089,6 +1092,16 @@ onMounted(async () => {
                                 <span class="design-mode-label">Design</span>
                             </button>
                             <button
+                                v-if="uiUsage.enabled.value"
+                                @click="showFeedback = true"
+                                type="button"
+                                class="neutral feedback-button"
+                                title="Record feedback about this page"
+                                aria-label="Record feedback"
+                            >
+                                <HugeiconsIcon :icon="MessageAdd01Icon" width="1em" height="1em" aria-hidden="true" />
+                            </button>
+                            <button
                                 @click="showShortcutsHelp = true"
                                 type="button"
                                 class="neutral help-button"
@@ -1194,6 +1207,8 @@ onMounted(async () => {
             </div>
         </div>
     </Dialog>
+
+    <FeedbackDialog v-model:open="showFeedback" />
 
     <!-- Keyboard Shortcuts Help Modal -->
     <KeyboardShortcutsHelp v-model:visible="showShortcutsHelp" />

@@ -2,6 +2,9 @@
 // clicks on sidebar and header controls are buffered while tracking is on, kept in localStorage
 // between page loads, and sent to the server (RecordUIUsage) every FLUSH_INTERVAL_MS and when the
 // page is hidden. Nothing is recorded unless the user has turned on "Track and log UI usage".
+// The pending list is shared by the user's tabs: a Web Lock lets one tab send at a time, and sent
+// events are removed by identity. The server skips events it already has, so a batch sent again
+// (reply lost on reload, or a browser without Web Locks) is not logged twice.
 import { ref } from 'vue'
 import type { Router } from 'vue-router'
 import type { createApiClient } from '../stores/api'
@@ -11,10 +14,13 @@ import {
   newSessionId,
   parsePending,
   pendingStorageKey,
+  routeLabel,
+  withoutSent,
   type UiUsageEvent,
 } from '../utils/uiUsage'
 
 const FLUSH_INTERVAL_MS = 30_000
+const FLUSH_LOCK_NAME = 'sickrock.uiUsage.flush'
 
 type ApiClient = ReturnType<typeof createApiClient>
 
@@ -56,20 +62,31 @@ function record(event: Omit<UiUsageEvent, 'timestampMs' | 'sessionId' | 'appVers
 /** Sends pending events. Events stay pending until the server has accepted them. */
 async function flush() {
   if (!enabled.value || !client || sending) return
-  const pending = readPending()
-  if (pending.length === 0) return
   sending = true
   try {
-    const res = await client.recordUIUsage({ events: pending.map(e => ({ ...e, timestampMs: BigInt(e.timestampMs) })) })
-    // Keep anything recorded while the request was in flight.
-    writePending(readPending().slice(pending.length))
-    if (!res.trackingEnabled) {
-      setTrackingEnabled(false)
+    const locks = typeof navigator !== 'undefined' ? navigator.locks : undefined
+    if (locks) {
+      // Another tab sending now will have taken these events with it: skip rather than wait.
+      await locks.request(FLUSH_LOCK_NAME, { ifAvailable: true }, lock => (lock ? send() : undefined))
+    } else {
+      await send()
     }
   } catch {
     // Offline or failed: try again on the next flush.
   } finally {
     sending = false
+  }
+}
+
+async function send() {
+  if (!client) return
+  const pending = readPending()
+  if (pending.length === 0) return
+  const res = await client.recordUIUsage({ events: pending.map(e => ({ ...e, timestampMs: BigInt(e.timestampMs) })) })
+  // Keep anything recorded (here or in another tab) while the request was in flight.
+  writePending(withoutSent(readPending(), pending))
+  if (!res.trackingEnabled) {
+    setTrackingEnabled(false)
   }
 }
 
@@ -81,9 +98,23 @@ function onClick(e: MouseEvent) {
 }
 
 let routerRef: Router | null = null
+// Set by the browser's back/forward (popstate), which vue-router follows even to the same page.
+let historyNavigation = false
 
 function currentPath(): string {
   return routerRef?.currentRoute.value.fullPath ?? window.location.pathname
+}
+
+/**
+ * Records a feedback note against the current page and sends it straight away (it stays pending
+ * if that fails). Returns false when tracking is off or the note is blank.
+ */
+async function recordFeedback(text: string): Promise<boolean> {
+  const note = text.trim()
+  if (!enabled.value || !username || !note) return false
+  record({ kind: 'feedback', fromPath: currentPath(), toPath: '', label: '', text: note })
+  await flush()
+  return true
 }
 
 /** Turns tracking on or off in this tab; turning it off drops anything not yet sent. */
@@ -101,9 +132,12 @@ function install(router: Router, apiClient: ApiClient) {
   installed = true
   client = apiClient
   routerRef = router
+  window.addEventListener('popstate', () => { historyNavigation = true })
   router.afterEach((to, from, failure) => {
+    const viaHistory = historyNavigation
+    historyNavigation = false
     if (failure) return
-    record({ kind: 'route', fromPath: from.matched.length ? from.fullPath : '', toPath: to.fullPath, label: String(to.name ?? '') })
+    record({ kind: 'route', fromPath: from.matched.length ? from.fullPath : '', toPath: to.fullPath, label: routeLabel(String(to.name ?? ''), viaHistory) })
   })
   document.addEventListener('click', onClick, true)
   window.setInterval(() => void flush(), FLUSH_INTERVAL_MS)
@@ -133,5 +167,5 @@ async function configure(user: string, version: string) {
 }
 
 export function useUiUsageTracking() {
-  return { enabled, install, configure, setTrackingEnabled, flush }
+  return { enabled, install, configure, setTrackingEnabled, flush, recordFeedback }
 }

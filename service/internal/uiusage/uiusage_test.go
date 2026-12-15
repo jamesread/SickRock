@@ -57,6 +57,61 @@ func TestRecordWritesJSONLines(t *testing.T) {
 	assert.NotContains(t, lines[1], "from", "empty fields are left out")
 }
 
+func TestRecordSkipsEventsAlreadyRecorded(t *testing.T) {
+	s := newStore(t)
+	nav := Event{Kind: KindRoute, FromPath: "/table/meal_plans/39", ToPath: "/table/meal_plans", Label: "table", TimestampMs: 1763934945261, SessionID: "15d78af8faa3", AppVersion: "0.43.0"}
+	click := Event{Kind: KindSidebar, FromPath: "/", ToPath: "/table/famcal", Label: "Famcal", TimestampMs: 1763934950000, SessionID: "15d78af8faa3", AppVersion: "0.43.0"}
+
+	n, err := s.Record(1, []Event{nav}, "0.43.0", now)
+	require.NoError(t, err)
+	assert.Equal(t, 1, n)
+
+	// The same batch again (reply lost, or a second tab), plus a new event and a repeat within the batch.
+	n, err = s.Record(1, []Event{nav, click, click}, "0.43.0", now)
+	require.NoError(t, err)
+	assert.Equal(t, 1, n, "only the new event is written")
+
+	lines := readLines(t, s, 1)
+	require.Len(t, lines, 2)
+	assert.Equal(t, "/table/meal_plans", lines[0]["to"])
+	assert.Equal(t, "/table/famcal", lines[1]["to"])
+
+	n, err = s.Record(1, []Event{nav, click}, "0.43.0", now)
+	require.NoError(t, err)
+	assert.Equal(t, 0, n)
+	assert.Len(t, readLines(t, s, 1), 2)
+}
+
+func TestRecordKeepsEventsThatDifferOnlyInTime(t *testing.T) {
+	s := newStore(t)
+	e := Event{Kind: KindRoute, FromPath: "/", ToPath: "/table/recipes", Label: "table", TimestampMs: 1763934945261, SessionID: "a"}
+	later := e
+	later.TimestampMs++
+	n, err := s.Record(1, []Event{e, later}, "1.0.0", now)
+	require.NoError(t, err)
+	assert.Equal(t, 2, n)
+}
+
+func TestRecordFeedback(t *testing.T) {
+	s := newStore(t)
+	long := strings.Repeat("ü", MaxTextLength)
+	n, err := s.Record(1, []Event{
+		{Kind: KindFeedback, FromPath: "/table/meal_plans", Text: "  Editing should return to the table  ", TimestampMs: 1, SessionID: "a"},
+		{Kind: KindFeedback, FromPath: "/", Text: "   ", TimestampMs: 2, SessionID: "a"},
+		{Kind: KindFeedback, FromPath: "/", Text: long, TimestampMs: 3, SessionID: "a"},
+	}, "1.0.0", now)
+	require.NoError(t, err)
+	assert.Equal(t, 2, n, "blank feedback is dropped")
+
+	lines := readLines(t, s, 1)
+	require.Len(t, lines, 2)
+	assert.Equal(t, "feedback", lines[0]["kind"])
+	assert.Equal(t, "/table/meal_plans", lines[0]["from"])
+	assert.Equal(t, "Editing should return to the table", lines[0]["text"])
+	assert.LessOrEqual(t, len(lines[1]["text"]), MaxTextLength)
+	assert.True(t, strings.HasSuffix(lines[1]["text"], "ü"), "truncation keeps whole characters")
+}
+
 func TestRecordKeepsNewestLines(t *testing.T) {
 	s := newStore(t)
 	for i := range MaxLines + 50 {
@@ -74,7 +129,7 @@ func TestRecordLimitsEventsAndFieldLength(t *testing.T) {
 	s := newStore(t)
 	events := make([]Event, MaxEventsPerRecord+10)
 	for i := range events {
-		events[i] = Event{Kind: KindHeader, Label: strings.Repeat("é", maxFieldLength)}
+		events[i] = Event{Kind: KindHeader, Label: strings.Repeat("é", maxFieldLength), TimestampMs: now.UnixMilli() + int64(i)}
 	}
 	n, err := s.Record(1, events, "v", now)
 	require.NoError(t, err)

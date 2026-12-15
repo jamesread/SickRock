@@ -57,14 +57,18 @@ frontend-test:
 frontend-lint:
 	$(MAKE) -wC frontend lint
 
-# Icon generation from SVG
+# PWA icons: icon.svg is a plain-SVG export of the logo; the PNGs are rendered from it.
 ICON_SIZES = 72 96 128 144 152 192 384 512
 ICON_DIR = frontend/public/icons
-SVG_SOURCE = logo.svg
+LOGO_SVG = logo.svg
 
-icons: $(foreach size,$(ICON_SIZES),$(ICON_DIR)/icon-$(size)x$(size).png)
+icons: $(ICON_DIR)/icon.svg $(foreach size,$(ICON_SIZES),$(ICON_DIR)/icon-$(size)x$(size).png)
 
-$(ICON_DIR)/icon-%.png: $(SVG_SOURCE)
+$(ICON_DIR)/icon.svg: $(LOGO_SVG)
+	@mkdir -p $(ICON_DIR)
+	inkscape --export-plain-svg --export-filename="$@" "$<"
+
+$(ICON_DIR)/icon-%.png: $(ICON_DIR)/icon.svg
 	@echo "Generating icon: $@"
 	@mkdir -p $(ICON_DIR)
 	@size=$$(echo $* | sed 's/x.*//'); \

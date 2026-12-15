@@ -7,14 +7,17 @@ import Calendar, {
 } from 'picocrank/vue/components/Calendar.vue'
 import Section from 'picocrank/vue/components/Section.vue'
 import Dialog from 'picocrank/vue/components/Dialog.vue'
+import ContextMenu from 'picocrank/vue/components/ContextMenu.vue'
+import CalendarNavigation from 'picocrank/vue/components/CalendarNavigation.vue'
 import type { DialogApi } from '../utils/dialog'
-import { Calendar03Icon, Link04Icon } from '@hugeicons/core-free-icons'
+import { Calendar03Icon, Delete02Icon, Edit03Icon, Link04Icon, LinkSquare02Icon } from '@hugeicons/core-free-icons'
 import { HugeiconsIcon } from '@hugeicons/vue'
 import { createApiClient } from '../stores/api'
 import ViewsButton from './ViewsButton.vue'
 import ReadOnlyExportDialog from './ReadOnlyExportDialog.vue'
 import { useTableViewManager } from '../composables/useTableViewManager'
 import { useRbac } from '../composables/useRbac'
+import { useTableAccess } from '../composables/useTableAccess'
 import { conditionalStyles } from '../utils/conditionalFormatting'
 
 const props = defineProps<{
@@ -77,9 +80,8 @@ const editingItem = ref<{ id: string; value: string } | null>(null)
 const editingValue = ref('')
 const saving = ref(false)
 
-const selectedDate = ref('')
-
-// Context menu state
+// The right-click menu of an event (picocrank ContextMenu): open, edit or delete the row.
+const { access } = useTableAccess(effectiveTableId)
 const contextMenu = ref<{ visible: boolean; x: number; y: number; item: Item | null }>({
   visible: false,
   x: 0,
@@ -87,6 +89,11 @@ const contextMenu = ref<{ visible: boolean; x: number; y: number; item: Item | n
   item: null
 })
 const deleting = ref(false)
+const contextMenuItems = computed(() => [
+  { id: 'open', label: 'Open', icon: LinkSquare02Icon },
+  ...(access.value.canEdit ? [{ id: 'edit', label: 'Edit', icon: Edit03Icon }] : []),
+  ...(access.value.canDelete ? [{ id: 'delete', label: 'Delete', icon: Delete02Icon, danger: true, disabled: deleting.value }] : []),
+])
 
 // Day menu: clicking a day offers to show only that day (the calendar's own day view) or to quick add.
 const dayMenuDate = ref<Date | null>(null)
@@ -376,8 +383,6 @@ async function load() {
   currentMonth.value = newMonth
   currentYear.value = newYear
 
-  selectedDate.value = `${newYear}-${String(newMonth + 1).padStart(2, '0')}`
-
   if (viewManager) {
     if (props.viewId != null && viewManager.selectedViewId.value === null) {
       viewManager.selectedViewId.value = props.viewId
@@ -497,7 +502,7 @@ function handleEventClick(event: CalendarEvent) {
   const itemId = getItemValue(item, 'id')
   const tableId = effectiveTableId.value
   if (itemId && tableId) {
-    window.location.href = `/table/${tableId}/${itemId}`
+    void router.push(`/table/${tableId}/${itemId}`)
   }
 }
 
@@ -628,13 +633,13 @@ async function handleEventMoveRequest(payload: CalendarEventMoveRequest) {
 function handleMonthChange(month: number, year: number) {
   currentMonth.value = month
   currentYear.value = year
-  updateDatePicker(month, year)
 }
 
 function handleEventContextMenu(event: CalendarEvent, mouseEvent: MouseEvent) {
   if (props.readOnly) {
     return
   }
+  mouseEvent.preventDefault()
   const item = (event as any)._originalItem
   contextMenu.value = {
     visible: true,
@@ -791,7 +796,7 @@ async function saveAndEdit() {
     // Navigate to edit page
     const itemId = getItemValue(res.item, 'id')
     if (itemId) {
-      window.location.href = `/table/${props.tableId}/${itemId}/edit`
+      await router.push(`/table/${props.tableId}/${itemId}/edit`)
     }
   } catch (e) {
     console.error('Failed to create item:', e)
@@ -801,68 +806,26 @@ async function saveAndEdit() {
   }
 }
 
-function goToToday() {
-  const now = new Date()
-  const newMonth = now.getMonth()
-  const newYear = now.getFullYear()
-
-  currentMonth.value = newMonth
-  currentYear.value = newYear
-
-  updateDatePicker(newMonth, newYear)
-}
-
-/** Moves the shown week or day by a step (7 or 1 days); returns false in month view. */
-function stepFocus(direction: 1 | -1): boolean {
-  if (calendarViewMode.value === 'month' || !calendarFocusDate.value) return false
-  const next = new Date(calendarFocusDate.value)
-  next.setDate(next.getDate() + direction * (calendarViewMode.value === 'week' ? 7 : 1))
-  calendarFocusDate.value = next
-  return true
-}
-
-function prevMonth() {
-  if (stepFocus(-1)) return
-  const newMonth = currentMonth.value === 0 ? 11 : currentMonth.value - 1
-  const newYear = currentMonth.value === 0 ? currentYear.value - 1 : currentYear.value
-
-  currentMonth.value = newMonth
-  currentYear.value = newYear
-
-  updateDatePicker(newMonth, newYear)
-}
-
-function nextMonth() {
-  if (stepFocus(1)) return
-  const newMonth = currentMonth.value === 11 ? 0 : currentMonth.value + 1
-  const newYear = currentMonth.value === 11 ? currentYear.value + 1 : currentYear.value
-
-  currentMonth.value = newMonth
-  currentYear.value = newYear
-
-  updateDatePicker(newMonth, newYear)
-}
-
-function goToSelectedDate() {
-  if (!selectedDate.value) return
-
-  const [year, month] = selectedDate.value.split('-').map(Number)
-
-  currentMonth.value = month - 1 // Convert from 1-indexed to 0-indexed
-  currentYear.value = year
-  calendarViewMode.value = 'month'
-  calendarFocusDate.value = null
-}
-
-function updateDatePicker(month: number, year: number) {
-  const monthX = String(month + 1).padStart(2, '0')
-  selectedDate.value = `${year}-${monthX}`
-}
-
 // Context menu functions
 function hideContextMenu() {
   contextMenu.value.visible = false
   contextMenu.value.item = null
+}
+
+async function onContextMenuSelect(choice: { id?: string }) {
+  const item = contextMenu.value.item
+  const itemId = item ? getItemValue(item, 'id') : null
+  const tableId = effectiveTableId.value
+  if (!itemId || !tableId) return
+  if (choice.id === 'open') {
+    hideContextMenu()
+    await router.push(`/table/${tableId}/${itemId}`)
+  } else if (choice.id === 'edit') {
+    hideContextMenu()
+    await router.push(`/table/${tableId}/${itemId}/edit`)
+  } else if (choice.id === 'delete') {
+    await deleteItem()
+  }
 }
 
 // Day menu functions
@@ -929,7 +892,6 @@ function showDayFromQuery() {
   if (Number.isNaN(date.getTime())) return
   currentMonth.value = date.getMonth()
   currentYear.value = date.getFullYear()
-  updateDatePicker(date.getMonth(), date.getFullYear())
   showDay(date)
 }
 
@@ -963,18 +925,13 @@ onMounted(() => {
         <HugeiconsIcon :icon="Link04Icon" width="1em" height="1em" aria-hidden="true" />
         <span>Share export</span>
       </button>
-      <div class="calendar-toolbar-nav flex-row g1" role="group" aria-label="Calendar navigation">
-        <button @click="goToToday" class="button neutral">Today</button>
-        <button @click="prevMonth" class="button neutral">‹</button>
-        <input
-          id="goto-date"
-          type="month"
-          v-model="selectedDate"
-          @change="goToSelectedDate"
-          class="date-picker-input"
-        />
-        <button @click="nextMonth" class="button neutral">›</button>
-      </div>
+      <CalendarNavigation
+        :view-mode="calendarViewMode"
+        v-model:focus-date="calendarFocusDate"
+        :current-month="currentMonth"
+        :current-year="currentYear"
+        @month-change="handleMonthChange"
+      />
     </template>
 
     <div class="calendar-content">
@@ -989,6 +946,7 @@ onMounted(() => {
         :event-drag-enabled="calendarEventDragEnabled"
         :get-event-date-range="getEventDateRange"
         :format-event-time="formatEventTime"
+        :max-events-per-day="{ week: null }"
         v-model:view-mode="calendarViewMode"
         v-model:focus-date="calendarFocusDate"
         @event-click="handleEventClick"
@@ -1022,29 +980,17 @@ onMounted(() => {
       @close="exportDialogOpen = false"
     />
 
-    <!-- Context Menu -->
-    <div
-      v-if="!readOnly && contextMenu.visible"
-      class="context-menu"
-      :style="{ left: contextMenu.x + 'px', top: contextMenu.y + 'px' }"
-      @click.stop
-    >
-      <div
-        class="context-menu-item"
-        :class="{ 'disabled': deleting }"
-        @click="!deleting && deleteItem()"
-      >
-        <span class="context-menu-icon">🗑️</span>
-        <span>{{ deleting ? 'Deleting...' : 'Delete Item' }}</span>
-      </div>
-    </div>
-
-    <!-- Backdrop to close context menu -->
-    <div
-      v-if="!readOnly && contextMenu.visible"
-      class="context-menu-backdrop"
-      @click="hideContextMenu"
-    ></div>
+    <!-- Event context menu -->
+    <ContextMenu
+      v-if="!readOnly"
+      :open="contextMenu.visible"
+      aria-label="Event actions"
+      :items="contextMenuItems"
+      :client-x="contextMenu.x"
+      :client-y="contextMenu.y"
+      @update:open="(open: boolean) => { if (!open) contextMenu.visible = false }"
+      @select="onContextMenuSelect"
+    />
 
     <!-- Day menu -->
     <Dialog ref="dayMenuDialog" :title="dayMenuTitle" size="small" @close="dayMenuDate = null">
@@ -1131,34 +1077,6 @@ onMounted(() => {
   min-height: 0;
 }
 
-.date-picker-input {
-  flex: 0 0 auto;
-  width: fit-content;
-  min-width: 0;
-  max-width: 11em;
-  field-sizing: content;
-  padding: 0.35em 0.55em;
-  border: 1px solid var(--border-color, #ddd);
-  border-radius: 4px;
-  font-size: 1rem;
-  line-height: 1;
-  outline: none;
-  cursor: pointer;
-  background: var(--input-bg-color, transparent);
-  color: var(--input-fg-color, inherit);
-  color-scheme: light dark;
-}
-
-.date-picker-input::-webkit-calendar-picker-indicator {
-  margin-inline-start: 0.15em;
-  padding: 0;
-}
-
-.date-picker-input:focus {
-  border-color: var(--focus-outline-color, #007bff);
-  box-shadow: 0 0 0 2px color-mix(in srgb, var(--focus-outline-color, #007bff) 25%, transparent);
-}
-
 /* Custom #event slot (scoped; picocrank slot styles do not apply). */
 .event-title {
   font-weight: bold;
@@ -1178,50 +1096,11 @@ onMounted(() => {
   font-weight: bold;
 }
 
-/* Context menu / modals (app chrome, not the calendar grid). */
-.context-menu {
-  position: fixed;
-  background: var(--section-bg-color, white);
-  border: 1px solid var(--border-color, #ddd);
-  border-radius: 6px;
-  box-shadow: 0 4px 12px color-mix(in srgb, var(--shadow-color, #000) 15%, transparent);
-  z-index: 1002;
-  min-width: 150px;
-  overflow: hidden;
-}
-
-.context-menu-item {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1rem;
-  cursor: pointer;
-  font-size: 0.9rem;
-}
-
-.context-menu-item:hover:not(.disabled) {
-  background: var(--hover-background-color, #f8f9fa);
-}
-
-.context-menu-item.disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.context-menu-icon {
-  font-size: 1rem;
-}
-
-.context-menu-backdrop,
+/* Modals (app chrome, not the calendar grid). */
 .quick-add-backdrop {
   position: fixed;
   inset: 0;
   z-index: 1000;
-}
-
-.context-menu-backdrop {
-  z-index: 1001;
-  background: transparent;
 }
 
 .quick-add-backdrop {
