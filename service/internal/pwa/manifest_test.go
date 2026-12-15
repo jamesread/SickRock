@@ -441,3 +441,21 @@ func TestHandlerReadsTheTemplateFromFrontendSources(t *testing.T) {
 		t.Errorf("manifest from sources is invalid: %v", problems)
 	}
 }
+
+// Both SickRock and WackyTracky ship the same icon set: an SVG first, then PNGs, all for any
+// purpose. The logo fills its canvas, so a maskable icon would be cropped by Android's launcher.
+func TestShippedManifestOffersTheSVGIconFirstAndNoMaskableIcons(t *testing.T) {
+	m, err := Parse(readTemplate(t))
+	if err != nil {
+		t.Fatalf("Parse: %v", err)
+	}
+	want := Image{Src: "/icons/icon.svg", Sizes: "any", Type: "image/svg+xml", Purpose: "any"}
+	if len(m.Icons) == 0 || m.Icons[0] != want {
+		t.Fatalf("first icon is not %+v: %+v", want, m.Icons)
+	}
+	for i, icon := range m.Icons {
+		if icon.Purpose != "any" {
+			t.Errorf("icons[%d] %s purpose is %q, want any", i, icon.Src, icon.Purpose)
+		}
+	}
+}
