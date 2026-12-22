@@ -19,19 +19,50 @@ Authorization: Bearer <api-key>
 
 In Cursor MCP settings, use HTTP transport with your SickRock base URL plus `/mcp`, and set the API key per your client's documentation. No separate MCP binary is required when SickRock is reachable over HTTP.
 
-== Available tools
+== Tools
 
-The MCP server exposes tools including:
+There are two tools. Both take JavaScript, which the assistant writes and SickRock runs in a sandbox:
 
-* `sickrock_ping`
-* `sickrock_get_navigation`
-* `sickrock_get_table_configurations`
-* `sickrock_get_database_tables`
-* `sickrock_get_table_structure`
-* `sickrock_list_items`
-* `sickrock_get_item`
-* `sickrock_create_item`
-* `sickrock_edit_item`
-* `sickrock_delete_item`
+* `search` finds API methods. The script reads `spec`, a description of each method, its request and its response.
+* `execute` calls the API. Every method is available on `sickrock`, for example:
+
+[source,javascript]
+----
+async () => {
+  const { items } = await sickrock.ListItems({ tcName: 'shopping_list' })
+  const bought = items.filter(i => i.additionalFields.bought === '1')
+  for (const item of bought) await sickrock.DeleteItem({ pageId: 'shopping_list', id: item.id })
+  return `Deleted ${bought.length} items`
+}
+----
+
+NOTE: These replace the `sickrock_*` tools of earlier versions. Clients that list tool names, such as in a permission allowlist, need updating.
+
+== What scripts can do
+
+A script has exactly the rights of the API key it was sent with, and can change and delete rows. Use a read-only key, or limit the key to some tables, when an assistant does not need more.
+
+Scripts can never, whatever the key:
+
+* sign in, or manage users, groups, roles, API keys and passwords, or read the tables that hold them
+* make the server contact another address (calendar feeds and notification channels)
+* drop a column or change its type
+* reach the network, files or environment variables
+
+WARNING: Changes are made as the script runs. If it fails half-way, the changes already made are kept, and the error lists them.
+
+== Limits
+
+[cols="2,1"]
+|===
+| Scripts per user | 30 a minute, 2 at once
+| Scripts running for all users | 4
+| Computing time | 5 seconds
+| Total time, with API calls | 30 seconds
+| Memory | 64 MiB
+| API calls per script | 200, of which 100 changes
+| Size of a script | 64 KiB
+| Size of a result | 100 KiB
+|===
 
 See https://github.com/jamesread/SickRock/blob/main/AGENTS.md[AGENTS.md] in the repository for full agent integration guidance.

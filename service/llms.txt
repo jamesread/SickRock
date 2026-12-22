@@ -17,7 +17,7 @@ Create API keys in the SickRock UI (Settings → API Keys). The MCP server and C
 
 ## MCP
 
-- [MCP server](/mcp): Model Context Protocol (Streamable HTTP) endpoint for AI assistants and agents
+- [MCP server](/mcp): Model Context Protocol (Streamable HTTP) endpoint for AI assistants and agents. Two tools, both taking JavaScript: `search` finds API methods, `execute` calls them
 
 ## Documentation
 

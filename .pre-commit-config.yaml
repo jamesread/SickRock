@@ -18,6 +18,7 @@ repos:
         exclude: ^(service/gen|frontend/src/gen)/
     -   id: check-yaml
     -   id: check-added-large-files
+        exclude: ^service/internal/codemode/quickjs/qjs-wasi\.wasm$
 
 -   repo: local
     hooks:

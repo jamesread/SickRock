@@ -29,6 +29,7 @@ import (
 
 	sickrockpbconnect "github.com/jamesread/SickRock/gen/sickrockpbconnect"
 	"github.com/jamesread/SickRock/internal/buildinfo"
+	"github.com/jamesread/SickRock/internal/codemode"
 	"github.com/jamesread/SickRock/internal/config"
 	"github.com/jamesread/SickRock/internal/health"
 	"github.com/jamesread/SickRock/internal/iam"
@@ -243,7 +244,7 @@ func main() {
 	go startRssCalendarFeedRefreshJob(srv)
 	startHealthCheckJob(cfg, repository, iamStore, srv, errorLog, frontendDir)
 
-	router := newRouter(srv, authLayer, frontendDir, repository.GetAppTitle)
+	router := newRouter(srv, authLayer, frontendDir, repository)
 
 	addr := ":" + cfg.Port
 	logListenPort(cfg.Port)
@@ -296,7 +297,7 @@ func refreshSystemMetadata(repository *repo.Repository) {
 }
 
 // newRouter serves the Connect API under /api, the AI discovery endpoints, MCP, metrics and the frontend.
-func newRouter(srv *srvpkg.SickRockServer, authLayer *iam.AuthLayer, frontendDir string, appTitle pwa.TitleFunc) *gin.Engine {
+func newRouter(srv *srvpkg.SickRockServer, authLayer *iam.AuthLayer, frontendDir string, repository *repo.Repository) *gin.Engine {
 	jsonOpt := connectproto.WithJSON(
 		protojson.MarshalOptions{
 			EmitUnpopulated:   true,
@@ -334,12 +335,26 @@ func newRouter(srv *srvpkg.SickRockServer, authLayer *iam.AuthLayer, frontendDir
 
 	router.GET("/metrics", gin.WrapH(metricsHandler()))
 
-	mcpHandler := mcp.NewHandler(srv)
+	mcpHandler, err := mcp.NewHandler(mcp.Options{API: handler, Tables: tableLookup(repository), OpenAPI: openAPISpec})
+	if err != nil {
+		log.Fatalf("MCP server: %v", err)
+	}
 	router.Any("/mcp", gin.WrapH(srvpkg.WithRequestOrigin(authLayer.WrapMCPHandler(mcpHandler))))
 	router.Any("/mcp/*path", gin.WrapH(srvpkg.WithRequestOrigin(authLayer.WrapMCPHandler(mcpHandler))))
 
-	registerFrontendRoutes(router, frontendDir, appTitle)
+	registerFrontendRoutes(router, frontendDir, repository.GetAppTitle)
 	return router
+}
+
+// tableLookup finds the table behind a table configuration, for the MCP server's protected tables.
+func tableLookup(repository *repo.Repository) codemode.TableLookup {
+	return func(ctx context.Context, name string) (database, table string, err error) {
+		tc, err := repository.GetTableConfiguration(ctx, name)
+		if err != nil {
+			return "", "", err
+		}
+		return tc.Db.String, tc.Table.String, nil
+	}
 }
 
 // configureUIUsageStore keeps opt-in UI usage logs in cfg.UIUsageDir. When the directory cannot be
